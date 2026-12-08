@@ -16,6 +16,11 @@ class ResponderState:
     location: str
     capabilities: set[str]
     available_at: float
+    shifts: tuple[tuple[float, float], ...] | None = None
+
+    def is_on_duty(self, time: float) -> bool:
+        """Check duty at a time using intervals that include the start and exclude the end."""
+        return self.shifts is None or any(start <= time < end for start, end in self.shifts)
 
 
 @dataclass
@@ -29,12 +34,23 @@ class Assignment:
     response_time: float
 
 
-def initialize_responders(rows: list[dict]) -> list[ResponderState]:
-    """Read the supplied locations, capabilities, and initial availability.
+def initialize_responders(rows: list[dict],
+                          shifts: list[dict[str, str]] | None = None) -> list[ResponderState]:
+    """Read the supplied locations, capabilities, availability, and duty intervals.
 
     At time zero, time_until_available is also the absolute availability time
     for an initially Busy responder. Later state updates belong to the simulator.
+    A missing roster leaves responders on duty throughout the scenario.
     """
+    shifts_by_responder: dict[str, list[tuple[float, float]]] = {}
+    for shift in shifts or ():
+        responder_id = shift["responder_id"]
+        start = float(shift["shift_start"])
+        end = float(shift["shift_end"])
+        if not (isfinite(start) and isfinite(end) and 0 <= start < end):
+            raise ValueError(f"Invalid shift interval for responder {responder_id}.")
+        shifts_by_responder.setdefault(responder_id, []).append((start, end))
+
     responders = []
     for row in rows:
         availability = row["availability"]
@@ -46,11 +62,14 @@ def initialize_responders(rows: list[dict]) -> list[ResponderState]:
         if availability == "Available" and remaining != 0:
             raise ValueError("An Available responder must have zero time_until_available.")
 
+        responder_id = row["responder_id"]
+        duty_intervals = None if shifts is None else tuple(shifts_by_responder.get(responder_id, ()))
         responders.append(ResponderState(
-            responder_id=row["responder_id"],
+            responder_id=responder_id,
             location=row["start_location"],
             capabilities=parse_skills(row["capabilities"]),
             available_at=remaining,
+            shifts=duty_intervals,
         ))
     return responders
 
@@ -71,7 +90,7 @@ def feasible_assignments(incident: dict, responders: list[ResponderState],
     required_skills = parse_skills(incident["required_capability"])
     choices = []
     for responder in responders:
-        if responder.available_at > now:
+        if responder.available_at > now or not responder.is_on_duty(now):
             continue
         if not required_skills.issubset(responder.capabilities):
             continue

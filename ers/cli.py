@@ -42,7 +42,8 @@ def main():
                 print(f"No usable route from {args.route[0]} to {args.route[1]}.")
             return
 
-        result = run_simulation(scenario.incidents, initialize_responders(scenario.responders), graph)
+        responders = initialize_responders(scenario.responders, scenario.shift_roster)
+        result = run_simulation(scenario.incidents, responders, graph)
         plan = make_plan(result.assignments)
         checked_assignments = validate_plan(plan, scenario, graph)
         statistics = calculate_statistics(scenario.incidents, checked_assignments)

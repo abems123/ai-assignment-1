@@ -118,6 +118,27 @@ class AllocationTests(unittest.TestCase):
         self.assertEqual(responders[0].available_at, 10)
         self.assertNotIn("Life support", responders[0].capabilities)
 
+    def test_responder_must_be_on_duty_at_dispatch(self):
+        row = {"responder_id": "R", "start_location": "S", "capabilities": "Medical",
+               "availability": "Available", "time_until_available": "0"}
+        rows = [row, {**row, "responder_id": "Unscheduled"}]
+        shifts = [
+            {"responder_id": "R", "shift_start": "5", "shift_end": "10"},
+            {"responder_id": "R", "shift_start": "20", "shift_end": "30"},
+        ]
+        responders = initialize_responders(rows, shifts)
+        incidents = [incident("I", timestamp=1)]
+        graph = {"S": [("A", 2)], "A": []}
+
+        for now, expected in ((1, []), (5, ["R"]), (9.5, ["R"]), (10, []),
+                              (15, []), (20, ["R"]), (30, [])):
+            with self.subTest(now=now):
+                selected = allocate_responders(incidents, responders, graph, now)
+                self.assertEqual([assignment.responder_id for assignment in selected], expected)
+
+        responders = initialize_responders(rows, shifts=[])
+        self.assertEqual(allocate_responders(incidents, responders, graph, now=5), [])
+
     def test_initial_batches_satisfy_constraints_on_all_scenarios(self):
         for number in (1, 2, 3):
             scenario = load_scenario(SCENARIOS / f"Scenario{number}")
@@ -133,7 +154,7 @@ class AllocationTests(unittest.TestCase):
                 scenario.city_graph, history, scenario.traffic_probabilities
             )
             graph = build_routing_graph(scenario.city_graph, statuses, traffic)
-            responders = initialize_responders(scenario.responders)
+            responders = initialize_responders(scenario.responders, scenario.shift_roster)
             first_release = min(float(event["timestamp"]) for event in scenario.incidents)
             if first_release > 0:
                 self.assertEqual(allocate_responders(scenario.incidents, responders, graph, now=0), [])
@@ -149,6 +170,11 @@ class AllocationTests(unittest.TestCase):
                 self.assertEqual(item.time, first_release)
                 self.assertLessEqual(float(event["timestamp"]), item.time)
                 self.assertLessEqual(unit.available_at, item.time)
+                self.assertTrue(any(
+                    shift["responder_id"] == unit.responder_id
+                    and float(shift["shift_start"]) <= item.time < float(shift["shift_end"])
+                    for shift in scenario.shifts
+                ))
                 self.assertLessEqual(event["required_capability"], unit.capabilities)
                 self.assertEqual(item.path[0], unit.location)
                 self.assertEqual(item.path[-1], event["location"])

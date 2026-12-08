@@ -26,7 +26,8 @@ def validate_plan(plan: list[dict], scenario: Scenario, graph: dict) -> list[Ass
         if not isfinite(start) or start < 0:
             raise ValueError("Assignment start times must be finite and non-negative.")
 
-    units = {unit.responder_id: unit for unit in initialize_responders(scenario.responders)}
+    responders = initialize_responders(scenario.responders, scenario.shift_roster)
+    units = {unit.responder_id: unit for unit in responders}
     incidents = {item["incident_id"]: item for item in scenario.incidents}
     if len(units) != len(scenario.responders) or len(incidents) != len(scenario.incidents):
         raise ValueError("Responder and incident identifiers must be unique.")
@@ -65,6 +66,8 @@ def validate_plan(plan: list[dict], scenario: Scenario, graph: dict) -> list[Ass
             raise ValueError("An assignment starts before the incident becomes known.")
         if start < unit.available_at:
             raise ValueError("A responder is assigned while still busy.")
+        if not unit.is_on_duty(start):
+            raise ValueError("A responder is dispatched while off duty.")
         required_skills = parse_skills(incident["required_capability"])
         if not required_skills.issubset(unit.capabilities):
             raise ValueError("A responder lacks the required capability.")

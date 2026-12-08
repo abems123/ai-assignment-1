@@ -69,7 +69,15 @@ class ScenarioLoaderTests(unittest.TestCase):
         ])
 
     def test_load_scenario_without_shift_roster(self):
-        self.assertEqual(load_scenario(self.directory).shifts, [])
+        scenario = load_scenario(self.directory)
+        self.assertEqual(scenario.shifts, [])
+        self.assertIsNone(scenario.shift_roster)
+
+    def test_load_scenario_with_empty_shift_roster(self):
+        (self.directory / "shifts.csv").write_text(
+            "responder_id,shift_start,shift_end\n", encoding="utf-8",
+        )
+        self.assertEqual(load_scenario(self.directory).shift_roster, [])
 
 
 if __name__ == "__main__":

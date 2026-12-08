@@ -16,6 +16,14 @@ class Scenario:
     traffic_observations: list[dict[str, str]]
     traffic_probabilities: dict
     shifts: list[dict[str, str]] = field(default_factory=list)
+    _shift_file_present: bool = field(default=False, repr=False)
+
+    @property
+    def shift_roster(self) -> list[dict[str, str]] | None:
+        """Return the supplied roster, even when it contains zero intervals."""
+        if self._shift_file_present or self.shifts:
+            return self.shifts
+        return None
 
 
 def read_json(path: Path) -> dict:
@@ -44,6 +52,7 @@ def _read_skill_rows(path: Path, column: str) -> list[dict[str, str | set[str]]]
 def load_scenario(directory: Path) -> Scenario:
     """Load scenario inputs, including the shift roster when supplied."""
     shifts_path = directory / "shifts.csv"
+    shift_file_present = shifts_path.exists()
     return Scenario(
         city_graph=read_json(directory / "city_graph.json"),
         responders=_read_skill_rows(directory / "responders.csv", "capabilities"),
@@ -52,5 +61,6 @@ def load_scenario(directory: Path) -> Scenario:
         road_probabilities=read_json(directory / "road_probabilities.json"),
         traffic_observations=read_csv(directory / "observed_traffic.csv"),
         traffic_probabilities=read_json(directory / "traffic_probabilities.json"),
-        shifts=read_csv(shifts_path) if shifts_path.exists() else [],
+        shifts=read_csv(shifts_path) if shift_file_present else [],
+        _shift_file_present=shift_file_present,
     )

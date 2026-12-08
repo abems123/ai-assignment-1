@@ -66,6 +66,14 @@ class ValidationTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     validate_plan(self.plan, changed, self.graph)
 
+    def test_dispatch_must_be_on_duty(self):
+        self.scenario.shifts = [{"responder_id": "R", "shift_start": "0", "shift_end": "1"}]
+        checked = validate_plan(self.plan[:1], self.scenario, self.graph)
+        self.assertEqual(checked[0].completion_time, 4)
+
+        with self.assertRaisesRegex(ValueError, "off duty"):
+            validate_plan(self.plan, self.scenario, self.graph)
+
     def test_blocked_edge_cannot_be_claimed_in_plan(self):
         graph = deepcopy(self.graph)
         graph["S"] = [("B", 3)]
