@@ -2,19 +2,20 @@
 
 import csv
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 
 @dataclass
 class Scenario:
     city_graph: dict
-    responders: list[dict[str, str]]
-    incidents: list[dict[str, str]]
+    responders: list[dict[str, str | set[str]]]
+    incidents: list[dict[str, str | set[str]]]
     road_reports: list[dict[str, str]]
     road_probabilities: dict
     traffic_observations: list[dict[str, str]]
     traffic_probabilities: dict
+    shifts: list[dict[str, str]] = field(default_factory=list)
 
 
 def read_json(path: Path) -> dict:
@@ -24,25 +25,32 @@ def read_json(path: Path) -> dict:
 
 def read_csv(path: Path) -> list[dict[str, str]]:
     # DictReader handles the blank lines in the supplied CSV files.
-    # Keep CSV values as strings here; the components that use them will parse
-    # their numeric fields explicitly when those components are added.
     with path.open(encoding="utf-8-sig", newline="") as stream:
         return list(csv.DictReader(stream))
 
 
-def load_scenario(directory: Path) -> Scenario:
-    """Load this scenario's own seven input files, including its probability tables.
+def parse_skills(value: str | set[str]) -> set[str]:
+    """Parse a semicolon-separated field or copy an existing skill set."""
+    if isinstance(value, set):
+        return value.copy()
+    skills = (skill.strip() for skill in value.split(";"))
+    return {skill for skill in skills if skill}
 
-    Reading the incident stream here is only input loading. The future simulation
-    must reveal incidents to the allocator only when their timestamps are reached.
-    Road directions and all supplied values are preserved.
-    """
+
+def _read_skill_rows(path: Path, column: str) -> list[dict[str, str | set[str]]]:
+    return [{**row, column: parse_skills(row[column])} for row in read_csv(path)]
+
+
+def load_scenario(directory: Path) -> Scenario:
+    """Load scenario inputs, including the shift roster when supplied."""
+    shifts_path = directory / "shifts.csv"
     return Scenario(
         city_graph=read_json(directory / "city_graph.json"),
-        responders=read_csv(directory / "responders.csv"),
-        incidents=read_csv(directory / "incidents.csv"),
+        responders=_read_skill_rows(directory / "responders.csv", "capabilities"),
+        incidents=_read_skill_rows(directory / "incidents.csv", "required_capability"),
         road_reports=read_csv(directory / "road_reports.csv"),
         road_probabilities=read_json(directory / "road_probabilities.json"),
         traffic_observations=read_csv(directory / "observed_traffic.csv"),
         traffic_probabilities=read_json(directory / "traffic_probabilities.json"),
+        shifts=read_csv(shifts_path) if shifts_path.exists() else [],
     )

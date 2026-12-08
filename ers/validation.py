@@ -3,7 +3,7 @@
 from math import isfinite
 
 from .allocation import Assignment, initialize_responders
-from .scenario_loader import Scenario
+from .scenario_loader import Scenario, parse_skills
 
 
 PLAN_FIELDS = {"responder_id", "incident_id", "path", "time"}
@@ -65,7 +65,8 @@ def validate_plan(plan: list[dict], scenario: Scenario, graph: dict) -> list[Ass
             raise ValueError("An assignment starts before the incident becomes known.")
         if start < unit.available_at:
             raise ValueError("A responder is assigned while still busy.")
-        if incident["required_capability"] not in unit.capabilities:
+        required_skills = parse_skills(incident["required_capability"])
+        if not required_skills.issubset(unit.capabilities):
             raise ValueError("A responder lacks the required capability.")
 
         path = entry["path"]

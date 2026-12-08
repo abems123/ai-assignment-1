@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from math import isfinite
 
 from .routing import uniform_cost_search
+from .scenario_loader import parse_skills
 
 
 PRIORITIES = ("Critical", "High", "Medium", "Low")
@@ -45,14 +46,10 @@ def initialize_responders(rows: list[dict]) -> list[ResponderState]:
         if availability == "Available" and remaining != 0:
             raise ValueError("An Available responder must have zero time_until_available.")
 
-        capabilities = set()
-        for capability in row["capabilities"].split(";"):
-            if capability.strip():
-                capabilities.add(capability.strip())
         responders.append(ResponderState(
             responder_id=row["responder_id"],
             location=row["start_location"],
-            capabilities=capabilities,
+            capabilities=parse_skills(row["capabilities"]),
             available_at=remaining,
         ))
     return responders
@@ -71,11 +68,12 @@ def feasible_assignments(incident: dict, responders: list[ResponderState],
     if timestamp < 0 or handling_time < 0:
         raise ValueError("Incident timestamps and handling times must be non-negative.")
 
+    required_skills = parse_skills(incident["required_capability"])
     choices = []
     for responder in responders:
         if responder.available_at > now:
             continue
-        if incident["required_capability"] not in responder.capabilities:
+        if not required_skills.issubset(responder.capabilities):
             continue
         path, travel_time = uniform_cost_search(graph, responder.location, incident["location"])
         if not path:

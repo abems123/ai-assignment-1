@@ -14,7 +14,7 @@ from pathlib import Path
 import random
 import shutil
 
-from data.scenarios.Assignment_2_Emergency_Response.demand_process import HORIZON, make_incidents
+from demand_process import HORIZON, make_incidents
 
 HERE = Path(__file__).resolve().parent
 CITY = HERE / 'city'

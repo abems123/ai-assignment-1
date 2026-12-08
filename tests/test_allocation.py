@@ -11,7 +11,7 @@ from ers.routing import build_routing_graph
 from ers.scenario_loader import load_scenario
 
 
-SCENARIOS = Path(__file__).resolve().parents[1] / "data" / "scenarios"
+SCENARIOS = Path(__file__).resolve().parents[1] / "data" / "assignment_2" / "scenarios"
 
 
 def incident(identifier, location="A", priority="High", capability="Medical",
@@ -134,8 +134,11 @@ class AllocationTests(unittest.TestCase):
             )
             graph = build_routing_graph(scenario.city_graph, statuses, traffic)
             responders = initialize_responders(scenario.responders)
-            selected = allocate_responders(scenario.incidents, responders, graph, now=0)
-            self.assertTrue(selected)
+            first_release = min(float(event["timestamp"]) for event in scenario.incidents)
+            if first_release > 0:
+                self.assertEqual(allocate_responders(scenario.incidents, responders, graph, now=0), [])
+            selected = allocate_responders(scenario.incidents, responders, graph, now=first_release)
+            self.assertTrue(selected, f"Scenario{number} has no feasible dispatch at {first_release:g}s.")
             self.assertEqual(len({item.responder_id for item in selected}), len(selected))
             self.assertEqual(len({item.incident_id for item in selected}), len(selected))
             by_responder = {item.responder_id: item for item in responders}
@@ -143,9 +146,10 @@ class AllocationTests(unittest.TestCase):
             for item in selected:
                 unit = by_responder[item.responder_id]
                 event = by_incident[item.incident_id]
+                self.assertEqual(item.time, first_release)
                 self.assertLessEqual(float(event["timestamp"]), item.time)
                 self.assertLessEqual(unit.available_at, item.time)
-                self.assertIn(event["required_capability"], unit.capabilities)
+                self.assertLessEqual(event["required_capability"], unit.capabilities)
                 self.assertEqual(item.path[0], unit.location)
                 self.assertEqual(item.path[-1], event["location"])
                 travel = sum(dict(graph[source])[destination]
