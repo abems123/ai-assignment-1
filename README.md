@@ -7,11 +7,10 @@ The system uses search, Bayesian reasoning, constraint-based allocation, and Hid
 ## Requirements and libraries
 
 - **Python 3.10 or later.**
-- **No third-party packages are required.** The program uses only Python's standard library.
+- The baseline simulator and incident generator use only Python's standard library.
+- Demand-model training requires PyTorch, listed in `requirements.txt`.
 - Standard-library modules used include `argparse`, `csv`, `json`, `pathlib`, `dataclasses`, `collections`, `heapq`, `math`, `copy`, and `typing`.
 - Tests use the standard-library `unittest` module, together with utilities such as `subprocess` and `tempfile`.
-
-There is **no `pip install` step** and no `requirements.txt` is necessary for this version.
 
 ## How to run
 
@@ -42,6 +41,10 @@ Use `--route` to display an estimated travel time in seconds.
 ```bash
 python run.py 1 --route N1 N2
 ```
+
+## Train the Assignment 2 model
+
+Follow the steps to generate the training data, train the demand model, and save its checkpoint. [Assignment 2 README](README-assignment-2.md#train-the-demand-model)
 
 ## Project structure
 
