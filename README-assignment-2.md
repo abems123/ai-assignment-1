@@ -38,6 +38,63 @@ The model uses the district and timestamp of the last ten released incidents to 
 
    The trainer uses the days marked `training` in `splits.csv`. The configuration sets the prediction window, learning rate, batch size, epoch count, and random seed. [Training settings](ers/dl/config.json)
 
-   The run prints training mean squared error (MSE). The checkpoint at `outputs/assignment_2/demand_model.pt` records the trained weights, settings, training days, and loss summary.
+   The run prints training mean squared error (MSE). The checkpoint at `outputs/assignment_2/demand_model.pt` records the trained weights, settings, training days, and loss summary. The accompanying `demand_model_report.txt` shows the training results and marks validation as pending.
 
 If your generated days are already in `data/assignment_2/scenarios`, run `python -m ers.dl.simulation` to train from that folder.
+
+## Validate the demand model
+
+Run validation with the same scenario bundle and checkpoint you used for training.
+
+```bash
+python -m ers.dl.simulation validate --scenarios-dir Scenarios --checkpoint outputs/assignment_2/demand_model.pt
+```
+
+If the files are in the default locations, run `python -m ers.dl.simulation validate`. The command prints the number of validation examples, the checkpoint's training MSE, and the validation MSE and MAE. It adds these results to `demand_model_report.txt` beside the checkpoint. A custom checkpoint name gets its own `<checkpoint-stem>_report.txt` file.
+
+### How validation works
+
+1. **Load the trained checkpoint.** Recreate the model using its saved hidden-layer size and restore its trained weights.
+
+   ```python
+   from pathlib import Path
+
+   from ers.dl.data_preprocessing import DataPreprocessor
+   from ers.dl.model_trainer import ModelTrainer
+   from ers.scenario_loader import read_json
+
+   scenarios_dir = Path("Scenarios")
+   city_graph = read_json(scenarios_dir / "Scenario1" / "city_graph.json")
+   preprocessor = DataPreprocessor(city_graph)
+   trainer, config = ModelTrainer.from_checkpoint(
+       Path("outputs/assignment_2/demand_model.pt"), preprocessor
+   )
+   ```
+
+2. **Prepare the validation data.** Read the days marked `validation` in `splits.csv`. The loader checks their names against the checkpoint's training days. Use the forecast window stored in the checkpoint.
+
+   ```python
+   X_val, y_val = trainer.prepare_validation_data(scenarios_dir, config["prediction_window"])
+   ```
+
+   `X_val` contains incident histories. `y_val` contains the actual incident counts for each district over the forecast window.
+
+3. **Score the prepared tensors.** Pass the two tensors to the trainer to measure the restored model's errors.
+
+   ```python
+   mse, mae = trainer.validate(X_val, y_val)
+   ```
+
+MSE averages the squared prediction errors. MAE averages their magnitudes and is measured in incidents per district per forecast window. Use the same validation days and forecast window when comparing checkpoints. [Validation method](ers/dl/model_trainer.py)
+
+`ModelTrainer` holds the shared model and preprocessor. Its `train()` method calls the optimizer loop in `training.py`, and its validation methods use `validation.py` to read the held-out days and compute errors. [Training code](ers/dl/training.py) · [Validation code](ers/dl/validation.py)
+
+## Test training and validation
+
+Run the demand-model tests from the project root using the Python environment with PyTorch installed.
+
+```bash
+python -m unittest discover -s tests -p "test_dl_*.py" -v
+```
+
+The tests use small fixtures to check weight updates, reproducibility, MSE and MAE, held-out day selection, and validation through the command line.
