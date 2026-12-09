@@ -1,5 +1,6 @@
 from collections.abc import Iterable
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import torch
 from torch import nn
@@ -40,12 +41,7 @@ class ModelTrainer:
 
     def prepare_data(self, incident_days: Iterable[Iterable[dict]],
                      prediction_window: float) -> tuple[torch.Tensor, torch.Tensor]:
-        days = [self.preprocessor.build_training_data(incidents, prediction_window)
-                for incidents in incident_days]
-        if not days:
-            raise ValueError("Provide at least one training day.")
-        inputs, targets = zip(*days)
-        return torch.cat(inputs), torch.cat(targets)
+        return self.preprocessor.build_dataset(incident_days, prediction_window)
 
     def prepare_validation_data(self, scenarios_dir: Path,
                                 prediction_window: float) -> tuple[torch.Tensor, torch.Tensor]:
@@ -54,12 +50,22 @@ class ModelTrainer:
         return self.prepare_data(incident_days, prediction_window)
 
     def train(self, X_train: torch.Tensor, y_train: torch.Tensor, epochs: int = 10, *,
-              learning_rate: float = 0.001, batch_size: int = 32, seed: int = 42) -> None:
+              learning_rate: float = 0.001, batch_size: int = 32, seed: int = 42,
+              verbose: bool = True) -> None:
         train_model(
             self.model, self.loss_function, X_train, y_train, epochs=epochs,
-            learning_rate=learning_rate, batch_size=batch_size, seed=seed,
+            learning_rate=learning_rate, batch_size=batch_size, seed=seed, verbose=verbose,
         )
 
     def validate(self, X_val: torch.Tensor, y_val: torch.Tensor) -> tuple[float, float]:
         """Return the mean squared and mean absolute errors on prepared examples."""
         return validate_model(self.model, self.loss_function, X_val, y_val)
+
+    def save_model(self, path: Path, metadata: dict) -> None:
+        """Save the model weights and run metadata as one checkpoint."""
+        checkpoint = {**metadata, "model_state_dict": self.model.state_dict()}
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(dir=path.parent) as directory:
+            temporary_checkpoint = Path(directory) / path.name
+            torch.save(checkpoint, temporary_checkpoint)
+            temporary_checkpoint.replace(path)

@@ -89,7 +89,23 @@ MSE averages the squared prediction errors. MAE averages their magnitudes and is
 
 `ModelTrainer` holds the shared model and preprocessor. Its `train()` method calls the optimizer loop in `training.py`, and its validation methods use `validation.py` to read the held-out days and compute errors. [Training code](ers/dl/training.py) · [Validation code](ers/dl/validation.py)
 
-## Test training and validation
+## Tune the demand model
+
+Run the grid search on the scenario bundle used for training and validation.
+
+```bash
+python -m ers.dl.tuning --scenarios-dir Scenarios
+```
+
+The default grid tries all 81 combinations of hidden size, learning rate, epoch count, and batch size. Each trial trains a fresh model on the training days and measures MSE and MAE on the same validation days. The lowest validation MSE wins. The checkpoint `outputs/assignment_2/tuned_demand_model.pt` contains the winning weights and settings. The accompanying report lists every trial's scores. [Grid search](ers/dl/tuning.py)
+
+Pass candidate values directly to run a smaller grid.
+
+```bash
+python -m ers.dl.tuning --scenarios-dir Scenarios --hidden-sizes 8 16 --learning-rates 0.001 0.01 --epochs 2 --batch-sizes 32
+```
+
+## Test the demand model
 
 Run the demand-model tests from the project root using the Python environment with PyTorch installed.
 
@@ -97,4 +113,4 @@ Run the demand-model tests from the project root using the Python environment wi
 python -m unittest discover -s tests -p "test_dl_*.py" -v
 ```
 
-The tests use small fixtures to check weight updates, reproducibility, MSE and MAE, held-out day selection, and validation through the command line.
+The tests use small fixtures to check weight updates, reproducibility, MSE and MAE, held-out day selection, and validation through the command line. They also check that grid search scores each combination and returns the model with the lowest validation MSE.

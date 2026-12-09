@@ -2,7 +2,6 @@
 
 import argparse
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
 import torch
 
@@ -100,22 +99,16 @@ def main():
     print(f"Training MSE went from {initial_loss:.4f} to {final_loss:.4f}.")
 
     # 6. Save the trained weights, settings, and training results.
-    checkpoint = {
-        "model_state_dict": model.state_dict(),
+    metadata = {
         "config": config,
         "training_scenarios": [path.name for path in scenarios],
         "training_examples": len(X_train),
         "initial_training_mse": initial_loss,
         "final_training_mse": final_loss,
     }
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    # Write a complete checkpoint before replacing the output file.
-    with TemporaryDirectory(dir=args.output.parent) as directory:
-        temporary_checkpoint = Path(directory) / "demand_model.pt"
-        torch.save(checkpoint, temporary_checkpoint)
-        temporary_checkpoint.replace(args.output)
+    trainer.save_model(args.output, metadata)
     print(f"Saved the trained checkpoint to {args.output}.")
-    report_path = write_model_report(args.output, checkpoint)
+    report_path = write_model_report(args.output, metadata)
     print(f"Saved the report to {report_path}.")
 
 

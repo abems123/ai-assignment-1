@@ -15,6 +15,7 @@ def train_model(
     learning_rate: float,
     batch_size: int,
     seed: int,
+    verbose: bool = True,
 ) -> None:
     if epochs < 1:
         raise ValueError("At least one training epoch is required.")
@@ -33,4 +34,5 @@ def train_model(
             loss.backward()
             optimizer.step()
             total_loss += loss.item() * len(inputs)
-        print(f"Epoch {epoch}/{epochs}  Training MSE {total_loss / len(X_train):.4f}")
+        if verbose:
+            print(f"Epoch {epoch}/{epochs}  Training MSE {total_loss / len(X_train):.4f}")

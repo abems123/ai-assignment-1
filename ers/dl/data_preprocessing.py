@@ -80,3 +80,12 @@ class DataPreprocessor:
             return (torch.empty((0, INPUT_SIZE), dtype=torch.float32),
                     torch.empty((0, DISTRICT_COUNT), dtype=torch.float32))
         return torch.stack(inputs), torch.tensor(targets, dtype=torch.float32)
+
+    def build_dataset(self, incident_days: Iterable[Iterable[dict]],
+                      prediction_window: float) -> tuple[torch.Tensor, torch.Tensor]:
+        """Build examples per day, then combine the resulting tensors."""
+        days = [self.build_training_data(incidents, prediction_window) for incidents in incident_days]
+        if not days:
+            raise ValueError("Provide at least one scenario day.")
+        inputs, targets = zip(*days)
+        return torch.cat(inputs), torch.cat(targets)
