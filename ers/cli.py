@@ -15,14 +15,26 @@ from .validation import validate_plan
 
 def main():
     parser = argparse.ArgumentParser(description="Run the Emergency Response System for a scenario.")
-    parser.add_argument("scenario", type=int, choices=(1, 2, 3))
+    parser.add_argument("scenario", help="Assignment 2 scenario number or path to a scenario directory.")
     parser.add_argument("--route", nargs=2, metavar=("START", "GOAL"),
                         help="Inspect a route instead of running the full simulation.")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
 
     try:
-        scenario = load_scenario(root / "data" / "scenarios" / f"Scenario{args.scenario}")
+        number = int(args.scenario)
+    except ValueError:
+        scenario_directory = Path(args.scenario).absolute()
+        output_directory = scenario_directory / "outputs"
+    else:
+        if number < 1:
+            parser.error("The scenario number must be positive.")
+        name = f"Scenario{number}"
+        scenario_directory = root / "data" / "assignment_2" / "scenarios" / name
+        output_directory = root / "outputs" / "assignment_2" / name.lower()
+
+    try:
+        scenario = load_scenario(scenario_directory)
         road_beliefs = infer_road_beliefs(
             scenario.city_graph, scenario.road_reports, scenario.road_probabilities
         )
@@ -47,11 +59,10 @@ def main():
         plan = make_plan(result.assignments)
         checked_assignments = validate_plan(plan, scenario, graph)
         statistics = calculate_statistics(scenario.incidents, checked_assignments)
-        output_directory = root / "outputs" / f"scenario{args.scenario}"
         write_outputs(output_directory, plan, statistics)
     except (OSError, ValueError, KeyError) as error:
-        parser.exit(1, f"Could not run scenario {args.scenario}: {error}\n")
+        parser.exit(1, f"Could not run the scenario in {scenario_directory}.\n{error}\n")
 
-    print(f"Scenario {args.scenario}: simulation completed; plan validation passed.")
+    print(f"Simulation completed and plan validation passed for {scenario_directory.name}.")
     print(format_statistics(statistics))
     print(f"Saved plan and statistics in {output_directory}")

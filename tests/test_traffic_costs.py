@@ -10,7 +10,7 @@ from ers.scenario_loader import load_scenario
 from ers.travel_times import expected_traffic_multiplier, estimated_travel_time_seconds
 
 
-SCENARIOS = Path(__file__).resolve().parents[1] / "data" / "scenarios"
+SCENARIOS = Path(__file__).resolve().parents[1] / "data" / "assignment_1" / "scenarios"
 
 
 class TrafficCostTests(unittest.TestCase):

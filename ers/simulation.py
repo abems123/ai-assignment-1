@@ -17,7 +17,7 @@ class SimulationResult:
 
 def run_simulation(incidents: list[dict], initial_responders: list[ResponderState],
                    graph: dict) -> SimulationResult:
-    """Reveal incidents at their timestamps and dispatch at arrival/release events.
+    """Dispatch at incident releases, responder releases, and shift starts.
 
     Complete all events at one time before allocating jointly. Occupancy covers
     travel and handling. A release moves the unit to the incident location; initial
@@ -48,7 +48,14 @@ def run_simulation(incidents: list[dict], initial_responders: list[ResponderStat
                               (unit.responder_id, unit.location)))
             counter += 1
 
-    now = 0.0
+    shift_starts = {start for unit in responders for start, _ in unit.shifts or ()}
+    if any(not isfinite(start) or start < 0 for start in shift_starts):
+        raise ValueError("Shift starts must be finite and non-negative.")
+    for start in sorted(shift_starts):
+        heappush(events, (start, counter, "shift_start", None))
+        counter += 1
+
+    finish_time = 0.0
     pending = []
     assignments = []
     assigned_ids = set()
@@ -56,6 +63,10 @@ def run_simulation(incidents: list[dict], initial_responders: list[ResponderStat
         now = events[0][0]
         while events and events[0][0] == now:
             _, _, kind, payload = heappop(events)
+            if kind == "shift_start":
+                # The roster determines duty at dispatch. A shift start only triggers allocation.
+                continue
+            finish_time = now
             if kind == "incident":
                 pending.append(payload)
             else:
@@ -63,6 +74,8 @@ def run_simulation(incidents: list[dict], initial_responders: list[ResponderStat
                 units[responder_id].location = location
                 units[responder_id].available_at = now
 
+        if not pending:
+            continue
         selected = allocate_responders(pending, responders, graph, now)
         selected_ids = set()
         for assignment in selected:
@@ -79,4 +92,4 @@ def run_simulation(incidents: list[dict], initial_responders: list[ResponderStat
 
     unhandled = [item["incident_id"] for item in incidents
                  if item["incident_id"] not in assigned_ids]
-    return SimulationResult(assignments, unhandled, now)
+    return SimulationResult(assignments, unhandled, finish_time)

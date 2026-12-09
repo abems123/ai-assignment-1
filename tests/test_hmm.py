@@ -9,7 +9,7 @@ from ers.hmm import TRAFFIC_LEVELS, forward_filter, infer_historical_traffic
 from ers.scenario_loader import load_scenario
 
 
-SCENARIOS = Path(__file__).resolve().parents[1] / "data" / "scenarios"
+SCENARIOS = Path(__file__).resolve().parents[1] / "data" / "assignment_1" / "scenarios"
 
 
 def enumerate_hidden_histories(observations, tables):

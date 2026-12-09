@@ -13,7 +13,7 @@ from ers.bayesian import (
 from ers.scenario_loader import load_scenario
 
 
-SCENARIOS = Path(__file__).resolve().parents[1] / "data" / "scenarios"
+SCENARIOS = Path(__file__).resolve().parents[1] / "data" / "assignment_1" / "scenarios"
 
 
 class BayesianTests(unittest.TestCase):

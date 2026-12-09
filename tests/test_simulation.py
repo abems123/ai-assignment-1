@@ -37,6 +37,28 @@ class SimulationTests(unittest.TestCase):
         self.assertEqual((item.time, item.path, item.response_time), (5, ["S", "A"], 6))
         self.assertEqual(result.finish_time, 9)
 
+    def test_pending_incident_is_retried_at_shift_start(self):
+        unit = ResponderState("R", "S", {"Medical"}, 0, shifts=((10, 20), (30, 40)))
+        call = incident("I", "A", timestamp=1, deadline=15, handling=2)
+        result = run_simulation([call], [unit], {"S": [("A", 2)], "A": []})
+
+        self.assertEqual([(item.time, item.arrival_time) for item in result.assignments], [(10, 12)])
+        self.assertEqual(result.unhandled_incident_ids, [])
+        self.assertEqual(result.finish_time, 14)
+
+    def test_shift_start_keeps_responder_busy_until_their_job_finishes(self):
+        unit = ResponderState("R", "S", {"Medical"}, 0, shifts=((0, 4), (5, 20)))
+        calls = [incident("First", "A", handling=7), incident("Second", "A", timestamp=4.5)]
+        result = run_simulation(calls, [unit], {"S": [("A", 1)], "A": []})
+
+        self.assertEqual([(item.incident_id, item.time, item.path) for item in result.assignments],
+                         [("First", 0, ["S", "A"]), ("Second", 8, ["A"])])
+
+    def test_invalid_shift_start_is_rejected(self):
+        unit = ResponderState("R", "S", {"Medical"}, 0, shifts=((float("nan"), 20),))
+        with self.assertRaisesRegex(ValueError, "Shift starts"):
+            run_simulation([], [unit], {"S": []})
+
     def test_later_critical_incident_does_not_interrupt_active_job(self):
         units = [ResponderState("R", "S", {"Medical"}, 0)]
         incidents = [incident("First", "A", handling=5),
@@ -55,8 +77,8 @@ class SimulationTests(unittest.TestCase):
     def test_simultaneous_release_updates_position_before_new_dispatch(self):
         incidents = [incident("First", "A", handling=0.5),
                      incident("AtRelease", "A", "Critical", timestamp=1, deadline=1)]
-        result = run_simulation(incidents, [ResponderState("R", "S", {"Medical"}, 0)],
-                                {"S": [("A", 0.5)], "A": []})
+        unit = ResponderState("R", "S", {"Medical"}, 0, shifts=((0, 0.5), (1, 3)))
+        result = run_simulation(incidents, [unit], {"S": [("A", 0.5)], "A": []})
         self.assertEqual(len(result.assignments), 2)
         self.assertEqual((result.assignments[1].time, result.assignments[1].path), (1, ["A"]))
 

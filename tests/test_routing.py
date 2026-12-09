@@ -10,7 +10,7 @@ from ers.routing import build_routing_graph, uniform_cost_search
 from ers.scenario_loader import load_scenario
 
 
-SCENARIOS = Path(__file__).resolve().parents[1] / "data" / "scenarios"
+SCENARIOS = Path(__file__).resolve().parents[1] / "data" / "assignment_1" / "scenarios"
 
 
 def reference_distances(graph):
