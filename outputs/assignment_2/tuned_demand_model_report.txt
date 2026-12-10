@@ -1,0 +1,369 @@
+Demand model report
+===================
+Checkpoint: tuned_demand_model.pt
+
+Model configuration
+-------------------
+Architecture: 20 -> 64 -> 64 -> 6
+History size: 10 incidents
+Hidden activation: ReLU
+Output activation: Softplus
+Trainable parameters: 5894
+Forecast window 1800 seconds
+Optimizer: Adam
+Loss function: MSE
+Learning rate: 0.01
+Epochs: 90
+Batch size: 128
+Random seed: 42
+
+Training
+--------
+Status Complete
+Days 96
+Examples 37333
+Epochs 90
+Batch size 128
+Learning rate 0.01
+Random seed 42
+Initial MSE 22.9695
+Final MSE 7.4307
+
+Validation
+----------
+Status Complete
+Days 24
+Examples 9340
+MSE 7.7173
+MAE 1.8730 incidents per district per forecast window
+
+MSE averages squared errors. MAE averages absolute errors.
+
+Grid search
+-----------
+Selected trial 162
+Total duration: 4:59:46
+Trial 1  input_size=10, hidden_size=16, learning_rate=0.001, epochs=30, batch_size=32  MSE 13.5828  MAE 2.5994  Duration 40.85s
+Trial 2  input_size=10, hidden_size=16, learning_rate=0.001, epochs=30, batch_size=64  MSE 13.2632  MAE 2.5676  Duration 23.59s
+Trial 3  input_size=10, hidden_size=16, learning_rate=0.001, epochs=30, batch_size=128  MSE 13.5520  MAE 2.6034  Duration 15.46s
+Trial 4  input_size=10, hidden_size=16, learning_rate=0.001, epochs=60, batch_size=32  MSE 13.1299  MAE 2.5478  Duration 91.14s
+Trial 5  input_size=10, hidden_size=16, learning_rate=0.001, epochs=60, batch_size=64  MSE 12.9156  MAE 2.4970  Duration 45.35s
+Trial 6  input_size=10, hidden_size=16, learning_rate=0.001, epochs=60, batch_size=128  MSE 13.1486  MAE 2.5389  Duration 30.25s
+Trial 7  input_size=10, hidden_size=16, learning_rate=0.001, epochs=90, batch_size=32  MSE 12.8585  MAE 2.5058  Duration 113.52s
+Trial 8  input_size=10, hidden_size=16, learning_rate=0.001, epochs=90, batch_size=64  MSE 12.6265  MAE 2.4638  Duration 67.48s
+Trial 9  input_size=10, hidden_size=16, learning_rate=0.001, epochs=90, batch_size=128  MSE 12.9774  MAE 2.5200  Duration 44.68s
+Trial 10  input_size=10, hidden_size=16, learning_rate=0.003, epochs=30, batch_size=32  MSE 12.3668  MAE 2.4387  Duration 39.43s
+Trial 11  input_size=10, hidden_size=16, learning_rate=0.003, epochs=30, batch_size=64  MSE 12.5690  MAE 2.4659  Duration 25.25s
+Trial 12  input_size=10, hidden_size=16, learning_rate=0.003, epochs=30, batch_size=128  MSE 12.6582  MAE 2.4878  Duration 17.83s
+Trial 13  input_size=10, hidden_size=16, learning_rate=0.003, epochs=60, batch_size=32  MSE 11.9498  MAE 2.4034  Duration 84.82s
+Trial 14  input_size=10, hidden_size=16, learning_rate=0.003, epochs=60, batch_size=64  MSE 12.1279  MAE 2.4143  Duration 50.14s
+Trial 15  input_size=10, hidden_size=16, learning_rate=0.003, epochs=60, batch_size=128  MSE 12.4429  MAE 2.4259  Duration 34.23s
+Trial 16  input_size=10, hidden_size=16, learning_rate=0.003, epochs=90, batch_size=32  MSE 11.5827  MAE 2.3134  Duration 128.03s
+Trial 17  input_size=10, hidden_size=16, learning_rate=0.003, epochs=90, batch_size=64  MSE 11.5469  MAE 2.3160  Duration 67.33s
+Trial 18  input_size=10, hidden_size=16, learning_rate=0.003, epochs=90, batch_size=128  MSE 12.2580  MAE 2.4187  Duration 44.90s
+Trial 19  input_size=10, hidden_size=16, learning_rate=0.01, epochs=30, batch_size=32  MSE 12.0491  MAE 2.3830  Duration 40.82s
+Trial 20  input_size=10, hidden_size=16, learning_rate=0.01, epochs=30, batch_size=64  MSE 12.8320  MAE 2.4677  Duration 24.28s
+Trial 21  input_size=10, hidden_size=16, learning_rate=0.01, epochs=30, batch_size=128  MSE 12.7318  MAE 2.4743  Duration 15.43s
+Trial 22  input_size=10, hidden_size=16, learning_rate=0.01, epochs=60, batch_size=32  MSE 12.0384  MAE 2.3800  Duration 75.73s
+Trial 23  input_size=10, hidden_size=16, learning_rate=0.01, epochs=60, batch_size=64  MSE 12.0843  MAE 2.4236  Duration 45.18s
+Trial 24  input_size=10, hidden_size=16, learning_rate=0.01, epochs=60, batch_size=128  MSE 12.4615  MAE 2.4348  Duration 30.24s
+Trial 25  input_size=10, hidden_size=16, learning_rate=0.01, epochs=90, batch_size=32  MSE 11.8071  MAE 2.3628  Duration 112.82s
+Trial 26  input_size=10, hidden_size=16, learning_rate=0.01, epochs=90, batch_size=64  MSE 12.0439  MAE 2.4275  Duration 67.09s
+Trial 27  input_size=10, hidden_size=16, learning_rate=0.01, epochs=90, batch_size=128  MSE 12.4312  MAE 2.4386  Duration 44.59s
+Trial 28  input_size=10, hidden_size=32, learning_rate=0.001, epochs=30, batch_size=32  MSE 12.2371  MAE 2.4492  Duration 38.22s
+Trial 29  input_size=10, hidden_size=32, learning_rate=0.001, epochs=30, batch_size=64  MSE 12.9253  MAE 2.5403  Duration 23.30s
+Trial 30  input_size=10, hidden_size=32, learning_rate=0.001, epochs=30, batch_size=128  MSE 13.1918  MAE 2.5735  Duration 17.73s
+Trial 31  input_size=10, hidden_size=32, learning_rate=0.001, epochs=60, batch_size=32  MSE 11.0964  MAE 2.2896  Duration 76.66s
+Trial 32  input_size=10, hidden_size=32, learning_rate=0.001, epochs=60, batch_size=64  MSE 12.2453  MAE 2.4446  Duration 45.69s
+Trial 33  input_size=10, hidden_size=32, learning_rate=0.001, epochs=60, batch_size=128  MSE 12.7880  MAE 2.4946  Duration 35.44s
+Trial 34  input_size=10, hidden_size=32, learning_rate=0.001, epochs=90, batch_size=32  MSE 10.7937  MAE 2.2193  Duration 115.12s
+Trial 35  input_size=10, hidden_size=32, learning_rate=0.001, epochs=90, batch_size=64  MSE 11.6341  MAE 2.3480  Duration 68.09s
+Trial 36  input_size=10, hidden_size=32, learning_rate=0.001, epochs=90, batch_size=128  MSE 12.5430  MAE 2.4660  Duration 53.64s
+Trial 37  input_size=10, hidden_size=32, learning_rate=0.003, epochs=30, batch_size=32  MSE 11.0800  MAE 2.2498  Duration 38.35s
+Trial 38  input_size=10, hidden_size=32, learning_rate=0.003, epochs=30, batch_size=64  MSE 10.7548  MAE 2.2462  Duration 22.68s
+Trial 39  input_size=10, hidden_size=32, learning_rate=0.003, epochs=30, batch_size=128  MSE 11.5011  MAE 2.3530  Duration 17.54s
+Trial 40  input_size=10, hidden_size=32, learning_rate=0.003, epochs=60, batch_size=32  MSE 10.5422  MAE 2.2268  Duration 76.61s
+Trial 41  input_size=10, hidden_size=32, learning_rate=0.003, epochs=60, batch_size=64  MSE 10.5134  MAE 2.2147  Duration 45.19s
+Trial 42  input_size=10, hidden_size=32, learning_rate=0.003, epochs=60, batch_size=128  MSE 10.8105  MAE 2.2284  Duration 35.98s
+Trial 43  input_size=10, hidden_size=32, learning_rate=0.003, epochs=90, batch_size=32  MSE 10.2354  MAE 2.1610  Duration 114.49s
+Trial 44  input_size=10, hidden_size=32, learning_rate=0.003, epochs=90, batch_size=64  MSE 10.2889  MAE 2.1541  Duration 67.86s
+Trial 45  input_size=10, hidden_size=32, learning_rate=0.003, epochs=90, batch_size=128  MSE 10.7136  MAE 2.2011  Duration 54.48s
+Trial 46  input_size=10, hidden_size=32, learning_rate=0.01, epochs=30, batch_size=32  MSE 9.9896  MAE 2.1474  Duration 38.87s
+Trial 47  input_size=10, hidden_size=32, learning_rate=0.01, epochs=30, batch_size=64  MSE 10.1049  MAE 2.1531  Duration 22.73s
+Trial 48  input_size=10, hidden_size=32, learning_rate=0.01, epochs=30, batch_size=128  MSE 10.2067  MAE 2.1653  Duration 17.64s
+Trial 49  input_size=10, hidden_size=32, learning_rate=0.01, epochs=60, batch_size=32  MSE 9.8839  MAE 2.1566  Duration 76.83s
+Trial 50  input_size=10, hidden_size=32, learning_rate=0.01, epochs=60, batch_size=64  MSE 9.7083  MAE 2.1201  Duration 45.81s
+Trial 51  input_size=10, hidden_size=32, learning_rate=0.01, epochs=60, batch_size=128  MSE 9.6897  MAE 2.1150  Duration 35.13s
+Trial 52  input_size=10, hidden_size=32, learning_rate=0.01, epochs=90, batch_size=32  MSE 9.4933  MAE 2.0754  Duration 115.64s
+Trial 53  input_size=10, hidden_size=32, learning_rate=0.01, epochs=90, batch_size=64  MSE 9.5656  MAE 2.0810  Duration 68.09s
+Trial 54  input_size=10, hidden_size=32, learning_rate=0.01, epochs=90, batch_size=128  MSE 9.7018  MAE 2.0960  Duration 54.04s
+Trial 55  input_size=10, hidden_size=64, learning_rate=0.001, epochs=30, batch_size=32  MSE 9.9838  MAE 2.1171  Duration 50.47s
+Trial 56  input_size=10, hidden_size=64, learning_rate=0.001, epochs=30, batch_size=64  MSE 10.5954  MAE 2.2455  Duration 29.41s
+Trial 57  input_size=10, hidden_size=64, learning_rate=0.001, epochs=30, batch_size=128  MSE 11.6155  MAE 2.3733  Duration 18.80s
+Trial 58  input_size=10, hidden_size=64, learning_rate=0.001, epochs=60, batch_size=32  MSE 9.3845  MAE 2.0936  Duration 101.36s
+Trial 59  input_size=10, hidden_size=64, learning_rate=0.001, epochs=60, batch_size=64  MSE 9.8661  MAE 2.1218  Duration 60.04s
+Trial 60  input_size=10, hidden_size=64, learning_rate=0.001, epochs=60, batch_size=128  MSE 10.3788  MAE 2.1736  Duration 38.41s
+Trial 61  input_size=10, hidden_size=64, learning_rate=0.001, epochs=90, batch_size=32  MSE 9.2908  MAE 2.0219  Duration 154.31s
+Trial 62  input_size=10, hidden_size=64, learning_rate=0.001, epochs=90, batch_size=64  MSE 9.5637  MAE 2.0934  Duration 89.64s
+Trial 63  input_size=10, hidden_size=64, learning_rate=0.001, epochs=90, batch_size=128  MSE 9.9149  MAE 2.1100  Duration 57.34s
+Trial 64  input_size=10, hidden_size=64, learning_rate=0.003, epochs=30, batch_size=32  MSE 9.2290  MAE 1.9952  Duration 52.06s
+Trial 65  input_size=10, hidden_size=64, learning_rate=0.003, epochs=30, batch_size=64  MSE 9.2822  MAE 2.0326  Duration 30.35s
+Trial 66  input_size=10, hidden_size=64, learning_rate=0.003, epochs=30, batch_size=128  MSE 9.8509  MAE 2.1077  Duration 19.37s
+Trial 67  input_size=10, hidden_size=64, learning_rate=0.003, epochs=60, batch_size=32  MSE 8.7971  MAE 1.9775  Duration 104.31s
+Trial 68  input_size=10, hidden_size=64, learning_rate=0.003, epochs=60, batch_size=64  MSE 8.8496  MAE 2.0000  Duration 60.46s
+Trial 69  input_size=10, hidden_size=64, learning_rate=0.003, epochs=60, batch_size=128  MSE 9.1734  MAE 2.0385  Duration 38.48s
+Trial 70  input_size=10, hidden_size=64, learning_rate=0.003, epochs=90, batch_size=32  MSE 8.5108  MAE 1.9539  Duration 156.66s
+Trial 71  input_size=10, hidden_size=64, learning_rate=0.003, epochs=90, batch_size=64  MSE 8.5775  MAE 1.9651  Duration 90.03s
+Trial 72  input_size=10, hidden_size=64, learning_rate=0.003, epochs=90, batch_size=128  MSE 9.1285  MAE 2.0090  Duration 57.15s
+Trial 73  input_size=10, hidden_size=64, learning_rate=0.01, epochs=30, batch_size=32  MSE 9.1466  MAE 1.9913  Duration 51.96s
+Trial 74  input_size=10, hidden_size=64, learning_rate=0.01, epochs=30, batch_size=64  MSE 8.8745  MAE 1.9907  Duration 30.15s
+Trial 75  input_size=10, hidden_size=64, learning_rate=0.01, epochs=30, batch_size=128  MSE 8.7453  MAE 1.9506  Duration 19.52s
+Trial 76  input_size=10, hidden_size=64, learning_rate=0.01, epochs=60, batch_size=32  MSE 8.8499  MAE 2.0107  Duration 105.12s
+Trial 77  input_size=10, hidden_size=64, learning_rate=0.01, epochs=60, batch_size=64  MSE 8.6307  MAE 1.9807  Duration 61.26s
+Trial 78  input_size=10, hidden_size=64, learning_rate=0.01, epochs=60, batch_size=128  MSE 8.2786  MAE 1.9374  Duration 38.35s
+Trial 79  input_size=10, hidden_size=64, learning_rate=0.01, epochs=90, batch_size=32  MSE 8.8487  MAE 1.9808  Duration 158.54s
+Trial 80  input_size=10, hidden_size=64, learning_rate=0.01, epochs=90, batch_size=64  MSE 8.4242  MAE 1.9206  Duration 90.41s
+Trial 81  input_size=10, hidden_size=64, learning_rate=0.01, epochs=90, batch_size=128  MSE 8.0942  MAE 1.9083  Duration 57.14s
+Trial 82  input_size=20, hidden_size=16, learning_rate=0.001, epochs=30, batch_size=32  MSE 13.1057  MAE 2.5408  Duration 37.46s
+Trial 83  input_size=20, hidden_size=16, learning_rate=0.001, epochs=30, batch_size=64  MSE 13.8619  MAE 2.6382  Duration 22.33s
+Trial 84  input_size=20, hidden_size=16, learning_rate=0.001, epochs=30, batch_size=128  MSE 14.7160  MAE 2.7391  Duration 14.68s
+Trial 85  input_size=20, hidden_size=16, learning_rate=0.001, epochs=60, batch_size=32  MSE 12.4725  MAE 2.4499  Duration 74.16s
+Trial 86  input_size=20, hidden_size=16, learning_rate=0.001, epochs=60, batch_size=64  MSE 12.9971  MAE 2.5195  Duration 43.78s
+Trial 87  input_size=20, hidden_size=16, learning_rate=0.001, epochs=60, batch_size=128  MSE 14.5544  MAE 2.6832  Duration 29.01s
+Trial 88  input_size=20, hidden_size=16, learning_rate=0.001, epochs=90, batch_size=32  MSE 12.3973  MAE 2.4049  Duration 110.80s
+Trial 89  input_size=20, hidden_size=16, learning_rate=0.001, epochs=90, batch_size=64  MSE 12.6403  MAE 2.4398  Duration 65.88s
+Trial 90  input_size=20, hidden_size=16, learning_rate=0.001, epochs=90, batch_size=128  MSE 14.3727  MAE 2.6680  Duration 43.65s
+Trial 91  input_size=20, hidden_size=16, learning_rate=0.003, epochs=30, batch_size=32  MSE 12.6922  MAE 2.4667  Duration 37.19s
+Trial 92  input_size=20, hidden_size=16, learning_rate=0.003, epochs=30, batch_size=64  MSE 13.8611  MAE 2.6263  Duration 22.11s
+Trial 93  input_size=20, hidden_size=16, learning_rate=0.003, epochs=30, batch_size=128  MSE 12.0910  MAE 2.4136  Duration 14.53s
+Trial 94  input_size=20, hidden_size=16, learning_rate=0.003, epochs=60, batch_size=32  MSE 12.3005  MAE 2.4138  Duration 73.62s
+Trial 95  input_size=20, hidden_size=16, learning_rate=0.003, epochs=60, batch_size=64  MSE 12.8494  MAE 2.5252  Duration 43.89s
+Trial 96  input_size=20, hidden_size=16, learning_rate=0.003, epochs=60, batch_size=128  MSE 11.6900  MAE 2.3375  Duration 29.08s
+Trial 97  input_size=20, hidden_size=16, learning_rate=0.003, epochs=90, batch_size=32  MSE 12.3057  MAE 2.4123  Duration 110.45s
+Trial 98  input_size=20, hidden_size=16, learning_rate=0.003, epochs=90, batch_size=64  MSE 12.7529  MAE 2.4905  Duration 65.99s
+Trial 99  input_size=20, hidden_size=16, learning_rate=0.003, epochs=90, batch_size=128  MSE 11.5530  MAE 2.3187  Duration 43.57s
+Trial 100  input_size=20, hidden_size=16, learning_rate=0.01, epochs=30, batch_size=32  MSE 12.2227  MAE 2.4166  Duration 37.12s
+Trial 101  input_size=20, hidden_size=16, learning_rate=0.01, epochs=30, batch_size=64  MSE 13.2884  MAE 2.5372  Duration 21.96s
+Trial 102  input_size=20, hidden_size=16, learning_rate=0.01, epochs=30, batch_size=128  MSE 12.9393  MAE 2.4779  Duration 14.70s
+Trial 103  input_size=20, hidden_size=16, learning_rate=0.01, epochs=60, batch_size=32  MSE 12.2623  MAE 2.4057  Duration 76.41s
+Trial 104  input_size=20, hidden_size=16, learning_rate=0.01, epochs=60, batch_size=64  MSE 13.1654  MAE 2.5307  Duration 48.17s
+Trial 105  input_size=20, hidden_size=16, learning_rate=0.01, epochs=60, batch_size=128  MSE 12.4949  MAE 2.4245  Duration 33.57s
+Trial 106  input_size=20, hidden_size=16, learning_rate=0.01, epochs=90, batch_size=32  MSE 11.6678  MAE 2.3404  Duration 122.25s
+Trial 107  input_size=20, hidden_size=16, learning_rate=0.01, epochs=90, batch_size=64  MSE 12.6428  MAE 2.4915  Duration 66.10s
+Trial 108  input_size=20, hidden_size=16, learning_rate=0.01, epochs=90, batch_size=128  MSE 12.6473  MAE 2.4386  Duration 43.95s
+Trial 109  input_size=20, hidden_size=32, learning_rate=0.001, epochs=30, batch_size=32  MSE 11.8711  MAE 2.4019  Duration 37.27s
+Trial 110  input_size=20, hidden_size=32, learning_rate=0.001, epochs=30, batch_size=64  MSE 13.1763  MAE 2.5589  Duration 22.23s
+Trial 111  input_size=20, hidden_size=32, learning_rate=0.001, epochs=30, batch_size=128  MSE 13.0992  MAE 2.5603  Duration 17.13s
+Trial 112  input_size=20, hidden_size=32, learning_rate=0.001, epochs=60, batch_size=32  MSE 11.2146  MAE 2.3113  Duration 75.21s
+Trial 113  input_size=20, hidden_size=32, learning_rate=0.001, epochs=60, batch_size=64  MSE 11.9851  MAE 2.4007  Duration 44.52s
+Trial 114  input_size=20, hidden_size=32, learning_rate=0.001, epochs=60, batch_size=128  MSE 12.0343  MAE 2.4124  Duration 35.01s
+Trial 115  input_size=20, hidden_size=32, learning_rate=0.001, epochs=90, batch_size=32  MSE 10.5768  MAE 2.2173  Duration 112.22s
+Trial 116  input_size=20, hidden_size=32, learning_rate=0.001, epochs=90, batch_size=64  MSE 11.3450  MAE 2.2790  Duration 66.55s
+Trial 117  input_size=20, hidden_size=32, learning_rate=0.001, epochs=90, batch_size=128  MSE 11.4412  MAE 2.3106  Duration 52.63s
+Trial 118  input_size=20, hidden_size=32, learning_rate=0.003, epochs=30, batch_size=32  MSE 10.5741  MAE 2.2383  Duration 37.74s
+Trial 119  input_size=20, hidden_size=32, learning_rate=0.003, epochs=30, batch_size=64  MSE 11.5716  MAE 2.3466  Duration 22.31s
+Trial 120  input_size=20, hidden_size=32, learning_rate=0.003, epochs=30, batch_size=128  MSE 12.0002  MAE 2.4272  Duration 17.10s
+Trial 121  input_size=20, hidden_size=32, learning_rate=0.003, epochs=60, batch_size=32  MSE 10.0846  MAE 2.1244  Duration 75.22s
+Trial 122  input_size=20, hidden_size=32, learning_rate=0.003, epochs=60, batch_size=64  MSE 10.5093  MAE 2.1962  Duration 44.77s
+Trial 123  input_size=20, hidden_size=32, learning_rate=0.003, epochs=60, batch_size=128  MSE 10.9807  MAE 2.2861  Duration 35.21s
+Trial 124  input_size=20, hidden_size=32, learning_rate=0.003, epochs=90, batch_size=32  MSE 9.7579  MAE 2.1516  Duration 112.98s
+Trial 125  input_size=20, hidden_size=32, learning_rate=0.003, epochs=90, batch_size=64  MSE 10.2490  MAE 2.1572  Duration 67.14s
+Trial 126  input_size=20, hidden_size=32, learning_rate=0.003, epochs=90, batch_size=128  MSE 10.6944  MAE 2.2096  Duration 53.15s
+Trial 127  input_size=20, hidden_size=32, learning_rate=0.01, epochs=30, batch_size=32  MSE 10.5392  MAE 2.2344  Duration 37.75s
+Trial 128  input_size=20, hidden_size=32, learning_rate=0.01, epochs=30, batch_size=64  MSE 10.2607  MAE 2.1586  Duration 22.45s
+Trial 129  input_size=20, hidden_size=32, learning_rate=0.01, epochs=30, batch_size=128  MSE 11.1014  MAE 2.3184  Duration 17.43s
+Trial 130  input_size=20, hidden_size=32, learning_rate=0.01, epochs=60, batch_size=32  MSE 10.0735  MAE 2.1518  Duration 76.18s
+Trial 131  input_size=20, hidden_size=32, learning_rate=0.01, epochs=60, batch_size=64  MSE 9.5685  MAE 2.1034  Duration 44.64s
+Trial 132  input_size=20, hidden_size=32, learning_rate=0.01, epochs=60, batch_size=128  MSE 9.7796  MAE 2.0749  Duration 36.03s
+Trial 133  input_size=20, hidden_size=32, learning_rate=0.01, epochs=90, batch_size=32  MSE 9.8728  MAE 2.1397  Duration 113.96s
+Trial 134  input_size=20, hidden_size=32, learning_rate=0.01, epochs=90, batch_size=64  MSE 9.3832  MAE 2.0638  Duration 66.95s
+Trial 135  input_size=20, hidden_size=32, learning_rate=0.01, epochs=90, batch_size=128  MSE 9.6711  MAE 2.1255  Duration 53.51s
+Trial 136  input_size=20, hidden_size=64, learning_rate=0.001, epochs=30, batch_size=32  MSE 10.4779  MAE 2.2023  Duration 49.41s
+Trial 137  input_size=20, hidden_size=64, learning_rate=0.001, epochs=30, batch_size=64  MSE 12.0625  MAE 2.4280  Duration 28.93s
+Trial 138  input_size=20, hidden_size=64, learning_rate=0.001, epochs=30, batch_size=128  MSE 12.3266  MAE 2.4615  Duration 18.50s
+Trial 139  input_size=20, hidden_size=64, learning_rate=0.001, epochs=60, batch_size=32  MSE 9.3218  MAE 2.0742  Duration 99.27s
+Trial 140  input_size=20, hidden_size=64, learning_rate=0.001, epochs=60, batch_size=64  MSE 10.5827  MAE 2.2525  Duration 57.84s
+Trial 141  input_size=20, hidden_size=64, learning_rate=0.001, epochs=60, batch_size=128  MSE 11.3586  MAE 2.3351  Duration 37.27s
+Trial 142  input_size=20, hidden_size=64, learning_rate=0.001, epochs=90, batch_size=32  MSE 8.7870  MAE 1.9796  Duration 149.95s
+Trial 143  input_size=20, hidden_size=64, learning_rate=0.001, epochs=90, batch_size=64  MSE 9.9889  MAE 2.1748  Duration 87.42s
+Trial 144  input_size=20, hidden_size=64, learning_rate=0.001, epochs=90, batch_size=128  MSE 10.8186  MAE 2.2405  Duration 56.20s
+Trial 145  input_size=20, hidden_size=64, learning_rate=0.003, epochs=30, batch_size=32  MSE 9.1611  MAE 2.0261  Duration 50.41s
+Trial 146  input_size=20, hidden_size=64, learning_rate=0.003, epochs=30, batch_size=64  MSE 9.3819  MAE 2.0280  Duration 29.51s
+Trial 147  input_size=20, hidden_size=64, learning_rate=0.003, epochs=30, batch_size=128  MSE 10.4922  MAE 2.2606  Duration 18.93s
+Trial 148  input_size=20, hidden_size=64, learning_rate=0.003, epochs=60, batch_size=32  MSE 8.4265  MAE 1.9565  Duration 101.19s
+Trial 149  input_size=20, hidden_size=64, learning_rate=0.003, epochs=60, batch_size=64  MSE 8.5579  MAE 1.9611  Duration 58.78s
+Trial 150  input_size=20, hidden_size=64, learning_rate=0.003, epochs=60, batch_size=128  MSE 9.5389  MAE 2.1153  Duration 37.47s
+Trial 151  input_size=20, hidden_size=64, learning_rate=0.003, epochs=90, batch_size=32  MSE 8.1100  MAE 1.8953  Duration 153.08s
+Trial 152  input_size=20, hidden_size=64, learning_rate=0.003, epochs=90, batch_size=64  MSE 8.0352  MAE 1.8864  Duration 88.17s
+Trial 153  input_size=20, hidden_size=64, learning_rate=0.003, epochs=90, batch_size=128  MSE 9.1943  MAE 2.0501  Duration 55.41s
+Trial 154  input_size=20, hidden_size=64, learning_rate=0.01, epochs=30, batch_size=32  MSE 9.5784  MAE 2.0905  Duration 51.34s
+Trial 155  input_size=20, hidden_size=64, learning_rate=0.01, epochs=30, batch_size=64  MSE 8.8370  MAE 2.0156  Duration 30.12s
+Trial 156  input_size=20, hidden_size=64, learning_rate=0.01, epochs=30, batch_size=128  MSE 8.6035  MAE 1.9839  Duration 19.07s
+Trial 157  input_size=20, hidden_size=64, learning_rate=0.01, epochs=60, batch_size=32  MSE 8.4335  MAE 1.9645  Duration 102.29s
+Trial 158  input_size=20, hidden_size=64, learning_rate=0.01, epochs=60, batch_size=64  MSE 8.1122  MAE 1.9105  Duration 59.05s
+Trial 159  input_size=20, hidden_size=64, learning_rate=0.01, epochs=60, batch_size=128  MSE 8.2736  MAE 1.9171  Duration 37.86s
+Trial 160  input_size=20, hidden_size=64, learning_rate=0.01, epochs=90, batch_size=32  MSE 7.9246  MAE 1.8802  Duration 155.80s
+Trial 161  input_size=20, hidden_size=64, learning_rate=0.01, epochs=90, batch_size=64  MSE 7.8015  MAE 1.8715  Duration 89.03s
+Trial 162  input_size=20, hidden_size=64, learning_rate=0.01, epochs=90, batch_size=128  MSE 7.7173  MAE 1.8730  Duration 56.30s
+Trial 163  input_size=40, hidden_size=16, learning_rate=0.001, epochs=30, batch_size=32  MSE 13.7955  MAE 2.6149  Duration 36.43s
+Trial 164  input_size=40, hidden_size=16, learning_rate=0.001, epochs=30, batch_size=64  MSE 14.5658  MAE 2.7038  Duration 21.60s
+Trial 165  input_size=40, hidden_size=16, learning_rate=0.001, epochs=30, batch_size=128  MSE 13.9855  MAE 2.6482  Duration 14.24s
+Trial 166  input_size=40, hidden_size=16, learning_rate=0.001, epochs=60, batch_size=32  MSE 13.3040  MAE 2.5421  Duration 72.23s
+Trial 167  input_size=40, hidden_size=16, learning_rate=0.001, epochs=60, batch_size=64  MSE 13.4541  MAE 2.5434  Duration 42.87s
+Trial 168  input_size=40, hidden_size=16, learning_rate=0.001, epochs=60, batch_size=128  MSE 13.6090  MAE 2.5763  Duration 28.53s
+Trial 169  input_size=40, hidden_size=16, learning_rate=0.001, epochs=90, batch_size=32  MSE 12.9945  MAE 2.4810  Duration 108.10s
+Trial 170  input_size=40, hidden_size=16, learning_rate=0.001, epochs=90, batch_size=64  MSE 12.8605  MAE 2.4626  Duration 63.96s
+Trial 171  input_size=40, hidden_size=16, learning_rate=0.001, epochs=90, batch_size=128  MSE 13.3663  MAE 2.5310  Duration 42.87s
+Trial 172  input_size=40, hidden_size=16, learning_rate=0.003, epochs=30, batch_size=32  MSE 13.6300  MAE 2.5911  Duration 36.06s
+Trial 173  input_size=40, hidden_size=16, learning_rate=0.003, epochs=30, batch_size=64  MSE 12.6038  MAE 2.4525  Duration 21.27s
+Trial 174  input_size=40, hidden_size=16, learning_rate=0.003, epochs=30, batch_size=128  MSE 13.0057  MAE 2.5442  Duration 14.38s
+Trial 175  input_size=40, hidden_size=16, learning_rate=0.003, epochs=60, batch_size=32  MSE 13.2652  MAE 2.5324  Duration 72.25s
+Trial 176  input_size=40, hidden_size=16, learning_rate=0.003, epochs=60, batch_size=64  MSE 12.1560  MAE 2.3847  Duration 42.71s
+Trial 177  input_size=40, hidden_size=16, learning_rate=0.003, epochs=60, batch_size=128  MSE 12.5811  MAE 2.4949  Duration 28.58s
+Trial 178  input_size=40, hidden_size=16, learning_rate=0.003, epochs=90, batch_size=32  MSE 13.2393  MAE 2.5183  Duration 107.80s
+Trial 179  input_size=40, hidden_size=16, learning_rate=0.003, epochs=90, batch_size=64  MSE 11.7936  MAE 2.3397  Duration 63.73s
+Trial 180  input_size=40, hidden_size=16, learning_rate=0.003, epochs=90, batch_size=128  MSE 12.3729  MAE 2.4104  Duration 42.59s
+Trial 181  input_size=40, hidden_size=16, learning_rate=0.01, epochs=30, batch_size=32  MSE 13.5275  MAE 2.5725  Duration 36.13s
+Trial 182  input_size=40, hidden_size=16, learning_rate=0.01, epochs=30, batch_size=64  MSE 13.2332  MAE 2.5097  Duration 21.69s
+Trial 183  input_size=40, hidden_size=16, learning_rate=0.01, epochs=30, batch_size=128  MSE 13.8804  MAE 2.6012  Duration 14.35s
+Trial 184  input_size=40, hidden_size=16, learning_rate=0.01, epochs=60, batch_size=32  MSE 13.3837  MAE 2.5168  Duration 71.55s
+Trial 185  input_size=40, hidden_size=16, learning_rate=0.01, epochs=60, batch_size=64  MSE 12.7959  MAE 2.4610  Duration 42.82s
+Trial 186  input_size=40, hidden_size=16, learning_rate=0.01, epochs=60, batch_size=128  MSE 13.8616  MAE 2.5927  Duration 28.82s
+Trial 187  input_size=40, hidden_size=16, learning_rate=0.01, epochs=90, batch_size=32  MSE 13.2450  MAE 2.5118  Duration 108.26s
+Trial 188  input_size=40, hidden_size=16, learning_rate=0.01, epochs=90, batch_size=64  MSE 12.5618  MAE 2.4037  Duration 64.32s
+Trial 189  input_size=40, hidden_size=16, learning_rate=0.01, epochs=90, batch_size=128  MSE 13.7216  MAE 2.5504  Duration 43.30s
+Trial 190  input_size=40, hidden_size=32, learning_rate=0.001, epochs=30, batch_size=32  MSE 12.4831  MAE 2.4793  Duration 36.34s
+Trial 191  input_size=40, hidden_size=32, learning_rate=0.001, epochs=30, batch_size=64  MSE 13.3013  MAE 2.5563  Duration 21.86s
+Trial 192  input_size=40, hidden_size=32, learning_rate=0.001, epochs=30, batch_size=128  MSE 13.5097  MAE 2.6075  Duration 17.49s
+Trial 193  input_size=40, hidden_size=32, learning_rate=0.001, epochs=60, batch_size=32  MSE 11.4745  MAE 2.3125  Duration 72.45s
+Trial 194  input_size=40, hidden_size=32, learning_rate=0.001, epochs=60, batch_size=64  MSE 12.4003  MAE 2.4312  Duration 43.15s
+Trial 195  input_size=40, hidden_size=32, learning_rate=0.001, epochs=60, batch_size=128  MSE 12.6508  MAE 2.4753  Duration 36.49s
+Trial 196  input_size=40, hidden_size=32, learning_rate=0.001, epochs=90, batch_size=32  MSE 10.8319  MAE 2.2421  Duration 110.38s
+Trial 197  input_size=40, hidden_size=32, learning_rate=0.001, epochs=90, batch_size=64  MSE 11.8018  MAE 2.3545  Duration 65.63s
+Trial 198  input_size=40, hidden_size=32, learning_rate=0.001, epochs=90, batch_size=128  MSE 12.3069  MAE 2.3825  Duration 52.55s
+Trial 199  input_size=40, hidden_size=32, learning_rate=0.003, epochs=30, batch_size=32  MSE 11.0542  MAE 2.3154  Duration 36.61s
+Trial 200  input_size=40, hidden_size=32, learning_rate=0.003, epochs=30, batch_size=64  MSE 11.6595  MAE 2.3997  Duration 22.10s
+Trial 201  input_size=40, hidden_size=32, learning_rate=0.003, epochs=30, batch_size=128  MSE 11.8666  MAE 2.3645  Duration 17.35s
+Trial 202  input_size=40, hidden_size=32, learning_rate=0.003, epochs=60, batch_size=32  MSE 10.1967  MAE 2.1788  Duration 73.43s
+Trial 203  input_size=40, hidden_size=32, learning_rate=0.003, epochs=60, batch_size=64  MSE 11.3270  MAE 2.3282  Duration 43.38s
+Trial 204  input_size=40, hidden_size=32, learning_rate=0.003, epochs=60, batch_size=128  MSE 10.9137  MAE 2.3028  Duration 34.76s
+Trial 205  input_size=40, hidden_size=32, learning_rate=0.003, epochs=90, batch_size=32  MSE 9.5130  MAE 2.0721  Duration 109.43s
+Trial 206  input_size=40, hidden_size=32, learning_rate=0.003, epochs=90, batch_size=64  MSE 11.1013  MAE 2.2656  Duration 65.46s
+Trial 207  input_size=40, hidden_size=32, learning_rate=0.003, epochs=90, batch_size=128  MSE 10.5291  MAE 2.1624  Duration 53.27s
+Trial 208  input_size=40, hidden_size=32, learning_rate=0.01, epochs=30, batch_size=32  MSE 11.0735  MAE 2.2402  Duration 37.18s
+Trial 209  input_size=40, hidden_size=32, learning_rate=0.01, epochs=30, batch_size=64  MSE 10.8462  MAE 2.2749  Duration 22.01s
+Trial 210  input_size=40, hidden_size=32, learning_rate=0.01, epochs=30, batch_size=128  MSE 11.0488  MAE 2.3218  Duration 17.29s
+Trial 211  input_size=40, hidden_size=32, learning_rate=0.01, epochs=60, batch_size=32  MSE 10.6365  MAE 2.1903  Duration 73.64s
+Trial 212  input_size=40, hidden_size=32, learning_rate=0.01, epochs=60, batch_size=64  MSE 10.0307  MAE 2.1649  Duration 43.59s
+Trial 213  input_size=40, hidden_size=32, learning_rate=0.01, epochs=60, batch_size=128  MSE 10.5371  MAE 2.1886  Duration 35.33s
+Trial 214  input_size=40, hidden_size=32, learning_rate=0.01, epochs=90, batch_size=32  MSE 10.3619  MAE 2.1599  Duration 110.82s
+Trial 215  input_size=40, hidden_size=32, learning_rate=0.01, epochs=90, batch_size=64  MSE 10.0674  MAE 2.1247  Duration 65.36s
+Trial 216  input_size=40, hidden_size=32, learning_rate=0.01, epochs=90, batch_size=128  MSE 10.0200  MAE 2.1179  Duration 53.33s
+Trial 217  input_size=40, hidden_size=64, learning_rate=0.001, epochs=30, batch_size=32  MSE 10.5387  MAE 2.2441  Duration 48.97s
+Trial 218  input_size=40, hidden_size=64, learning_rate=0.001, epochs=30, batch_size=64  MSE 11.4444  MAE 2.3628  Duration 28.51s
+Trial 219  input_size=40, hidden_size=64, learning_rate=0.001, epochs=30, batch_size=128  MSE 12.1359  MAE 2.4294  Duration 18.35s
+Trial 220  input_size=40, hidden_size=64, learning_rate=0.001, epochs=60, batch_size=32  MSE 9.5818  MAE 2.1024  Duration 97.68s
+Trial 221  input_size=40, hidden_size=64, learning_rate=0.001, epochs=60, batch_size=64  MSE 10.0492  MAE 2.1573  Duration 57.91s
+Trial 222  input_size=40, hidden_size=64, learning_rate=0.001, epochs=60, batch_size=128  MSE 11.1140  MAE 2.3055  Duration 36.87s
+Trial 223  input_size=40, hidden_size=64, learning_rate=0.001, epochs=90, batch_size=32  MSE 9.1186  MAE 2.0211  Duration 152.71s
+Trial 224  input_size=40, hidden_size=64, learning_rate=0.001, epochs=90, batch_size=64  MSE 9.3984  MAE 2.0796  Duration 87.29s
+Trial 225  input_size=40, hidden_size=64, learning_rate=0.001, epochs=90, batch_size=128  MSE 10.9130  MAE 2.2536  Duration 54.72s
+Trial 226  input_size=40, hidden_size=64, learning_rate=0.003, epochs=30, batch_size=32  MSE 9.6943  MAE 2.1187  Duration 49.64s
+Trial 227  input_size=40, hidden_size=64, learning_rate=0.003, epochs=30, batch_size=64  MSE 10.1541  MAE 2.1984  Duration 28.77s
+Trial 228  input_size=40, hidden_size=64, learning_rate=0.003, epochs=30, batch_size=128  MSE 10.7694  MAE 2.2766  Duration 19.09s
+Trial 229  input_size=40, hidden_size=64, learning_rate=0.003, epochs=60, batch_size=32  MSE 8.6168  MAE 1.9740  Duration 107.64s
+Trial 230  input_size=40, hidden_size=64, learning_rate=0.003, epochs=60, batch_size=64  MSE 9.2474  MAE 2.0784  Duration 57.38s
+Trial 231  input_size=40, hidden_size=64, learning_rate=0.003, epochs=60, batch_size=128  MSE 9.9572  MAE 2.1459  Duration 37.19s
+Trial 232  input_size=40, hidden_size=64, learning_rate=0.003, epochs=90, batch_size=32  MSE 8.1412  MAE 1.9076  Duration 149.44s
+Trial 233  input_size=40, hidden_size=64, learning_rate=0.003, epochs=90, batch_size=64  MSE 8.4469  MAE 1.9358  Duration 85.82s
+Trial 234  input_size=40, hidden_size=64, learning_rate=0.003, epochs=90, batch_size=128  MSE 9.2040  MAE 2.0623  Duration 54.63s
+Trial 235  input_size=40, hidden_size=64, learning_rate=0.01, epochs=30, batch_size=32  MSE 10.0597  MAE 2.1418  Duration 50.48s
+Trial 236  input_size=40, hidden_size=64, learning_rate=0.01, epochs=30, batch_size=64  MSE 9.2882  MAE 2.0601  Duration 29.45s
+Trial 237  input_size=40, hidden_size=64, learning_rate=0.01, epochs=30, batch_size=128  MSE 9.5677  MAE 2.1120  Duration 18.36s
+Trial 238  input_size=40, hidden_size=64, learning_rate=0.01, epochs=60, batch_size=32  MSE 10.3382  MAE 2.1915  Duration 101.54s
+Trial 239  input_size=40, hidden_size=64, learning_rate=0.01, epochs=60, batch_size=64  MSE 9.1548  MAE 2.0389  Duration 59.00s
+Trial 240  input_size=40, hidden_size=64, learning_rate=0.01, epochs=60, batch_size=128  MSE 8.7353  MAE 1.9964  Duration 36.98s
+Trial 241  input_size=40, hidden_size=64, learning_rate=0.01, epochs=90, batch_size=32  MSE 9.4509  MAE 2.0698  Duration 154.32s
+Trial 242  input_size=40, hidden_size=64, learning_rate=0.01, epochs=90, batch_size=64  MSE 8.8444  MAE 2.0172  Duration 87.97s
+Trial 243  input_size=40, hidden_size=64, learning_rate=0.01, epochs=90, batch_size=128  MSE 8.3275  MAE 1.9314  Duration 55.29s
+Trial 244  input_size=60, hidden_size=16, learning_rate=0.001, epochs=30, batch_size=32  MSE 13.7203  MAE 2.6354  Duration 35.40s
+Trial 245  input_size=60, hidden_size=16, learning_rate=0.001, epochs=30, batch_size=64  MSE 14.0330  MAE 2.6447  Duration 21.17s
+Trial 246  input_size=60, hidden_size=16, learning_rate=0.001, epochs=30, batch_size=128  MSE 14.4426  MAE 2.7116  Duration 13.88s
+Trial 247  input_size=60, hidden_size=16, learning_rate=0.001, epochs=60, batch_size=32  MSE 12.7034  MAE 2.4706  Duration 70.64s
+Trial 248  input_size=60, hidden_size=16, learning_rate=0.001, epochs=60, batch_size=64  MSE 13.6460  MAE 2.5926  Duration 42.16s
+Trial 249  input_size=60, hidden_size=16, learning_rate=0.001, epochs=60, batch_size=128  MSE 13.3990  MAE 2.5757  Duration 27.85s
+Trial 250  input_size=60, hidden_size=16, learning_rate=0.001, epochs=90, batch_size=32  MSE 12.0355  MAE 2.4138  Duration 106.16s
+Trial 251  input_size=60, hidden_size=16, learning_rate=0.001, epochs=90, batch_size=64  MSE 13.2207  MAE 2.5646  Duration 62.91s
+Trial 252  input_size=60, hidden_size=16, learning_rate=0.001, epochs=90, batch_size=128  MSE 12.6497  MAE 2.4758  Duration 42.15s
+Trial 253  input_size=60, hidden_size=16, learning_rate=0.003, epochs=30, batch_size=32  MSE 13.3432  MAE 2.6394  Duration 35.39s
+Trial 254  input_size=60, hidden_size=16, learning_rate=0.003, epochs=30, batch_size=64  MSE 14.0968  MAE 2.6993  Duration 21.35s
+Trial 255  input_size=60, hidden_size=16, learning_rate=0.003, epochs=30, batch_size=128  MSE 13.6525  MAE 2.5754  Duration 14.18s
+Trial 256  input_size=60, hidden_size=16, learning_rate=0.003, epochs=60, batch_size=32  MSE 12.5574  MAE 2.4593  Duration 70.48s
+Trial 257  input_size=60, hidden_size=16, learning_rate=0.003, epochs=60, batch_size=64  MSE 13.5200  MAE 2.5570  Duration 42.09s
+Trial 258  input_size=60, hidden_size=16, learning_rate=0.003, epochs=60, batch_size=128  MSE 13.2137  MAE 2.5356  Duration 28.00s
+Trial 259  input_size=60, hidden_size=16, learning_rate=0.003, epochs=90, batch_size=32  MSE 12.1618  MAE 2.4193  Duration 106.24s
+Trial 260  input_size=60, hidden_size=16, learning_rate=0.003, epochs=90, batch_size=64  MSE 13.2922  MAE 2.5888  Duration 63.11s
+Trial 261  input_size=60, hidden_size=16, learning_rate=0.003, epochs=90, batch_size=128  MSE 12.7106  MAE 2.4631  Duration 41.49s
+Trial 262  input_size=60, hidden_size=16, learning_rate=0.01, epochs=30, batch_size=32  MSE 12.6943  MAE 2.4946  Duration 35.39s
+Trial 263  input_size=60, hidden_size=16, learning_rate=0.01, epochs=30, batch_size=64  MSE 12.3771  MAE 2.4962  Duration 21.18s
+Trial 264  input_size=60, hidden_size=16, learning_rate=0.01, epochs=30, batch_size=128  MSE 12.5240  MAE 2.4327  Duration 13.83s
+Trial 265  input_size=60, hidden_size=16, learning_rate=0.01, epochs=60, batch_size=32  MSE 12.3464  MAE 2.4428  Duration 70.39s
+Trial 266  input_size=60, hidden_size=16, learning_rate=0.01, epochs=60, batch_size=64  MSE 11.9736  MAE 2.3445  Duration 42.11s
+Trial 267  input_size=60, hidden_size=16, learning_rate=0.01, epochs=60, batch_size=128  MSE 12.5597  MAE 2.4170  Duration 28.04s
+Trial 268  input_size=60, hidden_size=16, learning_rate=0.01, epochs=90, batch_size=32  MSE 12.4358  MAE 2.4416  Duration 106.01s
+Trial 269  input_size=60, hidden_size=16, learning_rate=0.01, epochs=90, batch_size=64  MSE 11.7815  MAE 2.3635  Duration 62.64s
+Trial 270  input_size=60, hidden_size=16, learning_rate=0.01, epochs=90, batch_size=128  MSE 12.1028  MAE 2.3689  Duration 41.96s
+Trial 271  input_size=60, hidden_size=32, learning_rate=0.001, epochs=30, batch_size=32  MSE 11.8408  MAE 2.4382  Duration 35.40s
+Trial 272  input_size=60, hidden_size=32, learning_rate=0.001, epochs=30, batch_size=64  MSE 12.2170  MAE 2.4577  Duration 21.24s
+Trial 273  input_size=60, hidden_size=32, learning_rate=0.001, epochs=30, batch_size=128  MSE 12.9817  MAE 2.5322  Duration 16.56s
+Trial 274  input_size=60, hidden_size=32, learning_rate=0.001, epochs=60, batch_size=32  MSE 10.9415  MAE 2.2313  Duration 71.40s
+Trial 275  input_size=60, hidden_size=32, learning_rate=0.001, epochs=60, batch_size=64  MSE 11.2989  MAE 2.3089  Duration 42.50s
+Trial 276  input_size=60, hidden_size=32, learning_rate=0.001, epochs=60, batch_size=128  MSE 11.9293  MAE 2.4079  Duration 33.91s
+Trial 277  input_size=60, hidden_size=32, learning_rate=0.001, epochs=90, batch_size=32  MSE 10.6107  MAE 2.1936  Duration 107.21s
+Trial 278  input_size=60, hidden_size=32, learning_rate=0.001, epochs=90, batch_size=64  MSE 10.7592  MAE 2.2416  Duration 63.62s
+Trial 279  input_size=60, hidden_size=32, learning_rate=0.001, epochs=90, batch_size=128  MSE 11.3361  MAE 2.3356  Duration 50.97s
+Trial 280  input_size=60, hidden_size=32, learning_rate=0.003, epochs=30, batch_size=32  MSE 10.8382  MAE 2.3137  Duration 36.44s
+Trial 281  input_size=60, hidden_size=32, learning_rate=0.003, epochs=30, batch_size=64  MSE 10.9740  MAE 2.3316  Duration 21.36s
+Trial 282  input_size=60, hidden_size=32, learning_rate=0.003, epochs=30, batch_size=128  MSE 11.4480  MAE 2.3339  Duration 16.92s
+Trial 283  input_size=60, hidden_size=32, learning_rate=0.003, epochs=60, batch_size=32  MSE 10.1572  MAE 2.1685  Duration 72.53s
+Trial 284  input_size=60, hidden_size=32, learning_rate=0.003, epochs=60, batch_size=64  MSE 10.2574  MAE 2.1539  Duration 43.17s
+Trial 285  input_size=60, hidden_size=32, learning_rate=0.003, epochs=60, batch_size=128  MSE 10.6245  MAE 2.2273  Duration 33.94s
+Trial 286  input_size=60, hidden_size=32, learning_rate=0.003, epochs=90, batch_size=32  MSE 9.8090  MAE 2.1009  Duration 109.22s
+Trial 287  input_size=60, hidden_size=32, learning_rate=0.003, epochs=90, batch_size=64  MSE 9.9278  MAE 2.1288  Duration 64.52s
+Trial 288  input_size=60, hidden_size=32, learning_rate=0.003, epochs=90, batch_size=128  MSE 10.2694  MAE 2.2067  Duration 50.73s
+Trial 289  input_size=60, hidden_size=32, learning_rate=0.01, epochs=30, batch_size=32  MSE 11.5586  MAE 2.3481  Duration 36.19s
+Trial 290  input_size=60, hidden_size=32, learning_rate=0.01, epochs=30, batch_size=64  MSE 11.1911  MAE 2.2981  Duration 21.60s
+Trial 291  input_size=60, hidden_size=32, learning_rate=0.01, epochs=30, batch_size=128  MSE 11.6797  MAE 2.3954  Duration 16.45s
+Trial 292  input_size=60, hidden_size=32, learning_rate=0.01, epochs=60, batch_size=32  MSE 11.2270  MAE 2.2754  Duration 73.38s
+Trial 293  input_size=60, hidden_size=32, learning_rate=0.01, epochs=60, batch_size=64  MSE 10.5233  MAE 2.2138  Duration 43.12s
+Trial 294  input_size=60, hidden_size=32, learning_rate=0.01, epochs=60, batch_size=128  MSE 11.2405  MAE 2.2470  Duration 34.06s
+Trial 295  input_size=60, hidden_size=32, learning_rate=0.01, epochs=90, batch_size=32  MSE 11.0722  MAE 2.2560  Duration 109.81s
+Trial 296  input_size=60, hidden_size=32, learning_rate=0.01, epochs=90, batch_size=64  MSE 10.4823  MAE 2.1995  Duration 64.68s
+Trial 297  input_size=60, hidden_size=32, learning_rate=0.01, epochs=90, batch_size=128  MSE 10.8582  MAE 2.2650  Duration 51.25s
+Trial 298  input_size=60, hidden_size=64, learning_rate=0.001, epochs=30, batch_size=32  MSE 10.7970  MAE 2.3220  Duration 47.53s
+Trial 299  input_size=60, hidden_size=64, learning_rate=0.001, epochs=30, batch_size=64  MSE 11.1981  MAE 2.3625  Duration 28.04s
+Trial 300  input_size=60, hidden_size=64, learning_rate=0.001, epochs=30, batch_size=128  MSE 11.9115  MAE 2.3992  Duration 18.07s
+Trial 301  input_size=60, hidden_size=64, learning_rate=0.001, epochs=60, batch_size=32  MSE 9.4777  MAE 2.0885  Duration 95.09s
+Trial 302  input_size=60, hidden_size=64, learning_rate=0.001, epochs=60, batch_size=64  MSE 9.7914  MAE 2.1215  Duration 56.15s
+Trial 303  input_size=60, hidden_size=64, learning_rate=0.001, epochs=60, batch_size=128  MSE 10.8005  MAE 2.2510  Duration 35.53s
+Trial 304  input_size=60, hidden_size=64, learning_rate=0.001, epochs=90, batch_size=32  MSE 9.0627  MAE 2.0339  Duration 145.10s
+Trial 305  input_size=60, hidden_size=64, learning_rate=0.001, epochs=90, batch_size=64  MSE 9.4956  MAE 2.0804  Duration 84.69s
+Trial 306  input_size=60, hidden_size=64, learning_rate=0.001, epochs=90, batch_size=128  MSE 10.1094  MAE 2.1768  Duration 54.23s
+Trial 307  input_size=60, hidden_size=64, learning_rate=0.003, epochs=30, batch_size=32  MSE 10.0771  MAE 2.1956  Duration 50.19s
+Trial 308  input_size=60, hidden_size=64, learning_rate=0.003, epochs=30, batch_size=64  MSE 10.0404  MAE 2.1874  Duration 28.87s
+Trial 309  input_size=60, hidden_size=64, learning_rate=0.003, epochs=30, batch_size=128  MSE 10.6318  MAE 2.2706  Duration 18.08s
+Trial 310  input_size=60, hidden_size=64, learning_rate=0.003, epochs=60, batch_size=32  MSE 8.7806  MAE 1.9988  Duration 100.13s
+Trial 311  input_size=60, hidden_size=64, learning_rate=0.003, epochs=60, batch_size=64  MSE 8.8240  MAE 2.0062  Duration 57.75s
+Trial 312  input_size=60, hidden_size=64, learning_rate=0.003, epochs=60, batch_size=128  MSE 9.9638  MAE 2.1155  Duration 36.46s
+Trial 313  input_size=60, hidden_size=64, learning_rate=0.003, epochs=90, batch_size=32  MSE 8.4384  MAE 1.9465  Duration 152.91s
+Trial 314  input_size=60, hidden_size=64, learning_rate=0.003, epochs=90, batch_size=64  MSE 8.6821  MAE 1.9585  Duration 86.42s
+Trial 315  input_size=60, hidden_size=64, learning_rate=0.003, epochs=90, batch_size=128  MSE 9.4163  MAE 2.0494  Duration 54.80s
+Trial 316  input_size=60, hidden_size=64, learning_rate=0.01, epochs=30, batch_size=32  MSE 10.9543  MAE 2.2749  Duration 50.80s
+Trial 317  input_size=60, hidden_size=64, learning_rate=0.01, epochs=30, batch_size=64  MSE 10.6965  MAE 2.2149  Duration 29.23s
+Trial 318  input_size=60, hidden_size=64, learning_rate=0.01, epochs=30, batch_size=128  MSE 10.0954  MAE 2.1616  Duration 18.72s
+Trial 319  input_size=60, hidden_size=64, learning_rate=0.01, epochs=60, batch_size=32  MSE 10.1230  MAE 2.1395  Duration 107.28s
+Trial 320  input_size=60, hidden_size=64, learning_rate=0.01, epochs=60, batch_size=64  MSE 9.7142  MAE 2.1048  Duration 60.72s
+Trial 321  input_size=60, hidden_size=64, learning_rate=0.01, epochs=60, batch_size=128  MSE 9.5007  MAE 2.0644  Duration 37.79s
+Trial 322  input_size=60, hidden_size=64, learning_rate=0.01, epochs=90, batch_size=32  MSE 10.2095  MAE 2.1492  Duration 157.33s
+Trial 323  input_size=60, hidden_size=64, learning_rate=0.01, epochs=90, batch_size=64  MSE 9.1913  MAE 2.0386  Duration 90.21s
+Trial 324  input_size=60, hidden_size=64, learning_rate=0.01, epochs=90, batch_size=128  MSE 9.2493  MAE 2.0368  Duration 61.98s
