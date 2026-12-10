@@ -2,7 +2,7 @@
 
 from pathlib import Path
 from tempfile import TemporaryDirectory
-
+from datetime import timedelta
 
 def write_model_report(checkpoint_path: Path, metadata: dict,
                        validation: dict[str, int | float] | None = None) -> Path:
@@ -74,13 +74,39 @@ def write_model_report(checkpoint_path: Path, metadata: dict,
 
     lines.extend(["", "MSE averages squared errors. MAE averages absolute errors."])
     trials = metadata.get("tuning_trials")
-    if trials:
-        lines.extend(["", "Grid search", "-----------", f"Selected trial {metadata['selected_trial']}"])
-        for trial in trials:
-            settings = ", ".join(f"{name}={value}" for name, value in trial["settings"].items())
-            lines.append(f"Trial {trial['trial']}  {settings}  "
-                         f"MSE {trial['validation_mse']:.4f}  MAE {trial['validation_mae']:.4f}")
 
+    if trials:
+        lines.extend([
+            "",
+            "Grid search",
+            "-----------",
+            f"Selected trial {metadata['selected_trial']}"
+        ])
+
+        duration = metadata.get("tuning_duration")
+
+        if duration is not None:
+            lines.append(
+                f"Total duration: {timedelta(seconds=round(duration))}"
+            )
+
+        for trial in trials:
+            settings = ", ".join(
+                f"{name}={value}"
+                for name, value in trial["settings"].items()
+            )
+
+            line = (
+                f"Trial {trial['trial']}  {settings}  "
+                f"MSE {trial['validation_mse']:.4f}  "
+                f"MAE {trial['validation_mae']:.4f}"
+            )
+
+            if "duration" in trial:
+                line += f"  Duration {trial['duration']:.2f}s"
+
+            lines.append(line)
+        
     report_path = checkpoint_path.with_name(f"{checkpoint_path.stem}_report.txt")
     with TemporaryDirectory(dir=report_path.parent) as directory:
         temporary_report = Path(directory) / report_path.name
