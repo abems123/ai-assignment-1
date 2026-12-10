@@ -32,7 +32,8 @@ class ModelTrainer:
         """Restore the trained model and return its saved configuration."""
         checkpoint = torch.load(path, map_location="cpu", weights_only=True)
         config = checkpoint["config"]
-        model = DemandModel(hidden_size=config["hidden_size"])
+        model = DemandModel(hidden_size=config["hidden_size"],
+                            input_size=config["input_size"])
         model.load_state_dict(checkpoint["model_state_dict"])
         trainer = cls(model, preprocessor)
         trainer.checkpoint_metadata = {key: value for key, value in checkpoint.items()

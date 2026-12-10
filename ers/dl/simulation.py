@@ -76,7 +76,8 @@ def main():
     city_graph = read_json(scenarios[0] / "city_graph.json")
     preprocessor = DataPreprocessor(city_graph)
     torch.manual_seed(config["seed"])
-    model = DemandModel(hidden_size=config["hidden_size"])
+    model = DemandModel(hidden_size=config["hidden_size"],
+                        input_size=config["input_size"])
     trainer = ModelTrainer(model, preprocessor)
 
     # 4. Build the incident histories and the future district counts to predict.
