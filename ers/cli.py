@@ -18,6 +18,12 @@ def main():
     parser.add_argument("scenario", help="Assignment 2 scenario number or path to a scenario directory.")
     parser.add_argument("--route", nargs=2, metavar=("START", "GOAL"),
                         help="Inspect a route instead of running the full simulation.")
+    parser.add_argument(
+        "--demand-model",
+        type=Path,
+        default=None,
+        help="Path to a trained demand model checkpoint."
+    )
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
 
@@ -30,7 +36,7 @@ def main():
         if number < 1:
             parser.error("The scenario number must be positive.")
         name = f"Scenario{number}"
-        scenario_directory = root / "data" / "assignment_2" / "scenarios" / name
+        scenario_directory = root / "Scenarios" / name
         output_directory = root / "outputs" / "assignment_2" / name.lower()
 
     try:
@@ -55,7 +61,28 @@ def main():
             return
 
         responders = initialize_responders(scenario.responders, scenario.shift_roster)
-        result = run_simulation(scenario.incidents, responders, graph)
+        predict_demand = None
+
+        if args.demand_model is not None:   
+            from ers.dl.predictor import DemandPredictor
+         
+            predictor = DemandPredictor(
+                args.demand_model,
+                scenario.city_graph
+            )
+
+            predict_demand = predictor.predict
+
+        result = run_simulation(
+            scenario.incidents,
+            responders,
+            graph,
+            predict_demand=predict_demand
+        )
+        
+        for timestamp, prediction in result.forecasts:
+            print(f"Time {timestamp}: {prediction}")
+            
         plan = make_plan(result.assignments)
         checked_assignments = validate_plan(plan, scenario, graph)
         statistics = calculate_statistics(scenario.incidents, checked_assignments)

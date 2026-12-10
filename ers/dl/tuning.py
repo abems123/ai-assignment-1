@@ -17,9 +17,9 @@ from ers.scenario_loader import read_csv, read_json
 
 # A trial takes one value from each group. These defaults give 81 trials.
 DEFAULT_GRID = {
-    "hidden_size": (8, 16, 32),
-    "learning_rate": (0.0001, 0.001, 0.01),
-    "epochs": (10, 30, 50),
+    "hidden_size": (16, 32,64),
+    "learning_rate": (0.001, 0.01,0.1),
+    "epochs": (20, 30, 50),
     "batch_size": (16, 32, 64),
 }
 

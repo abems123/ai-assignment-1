@@ -1,9 +1,10 @@
 """Event-driven simulation with committed jobs and no automatic return to base."""
 
 from copy import deepcopy
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from heapq import heappop, heappush
 from math import isfinite
+from collections.abc import Callable
 
 from .allocation import Assignment, ResponderState, allocate_responders
 
@@ -13,10 +14,13 @@ class SimulationResult:
     assignments: list[Assignment]
     unhandled_incident_ids: list[str]
     finish_time: float
+    forecasts: list[tuple[float, list[float]]] = field(
+        default_factory=list
+    )
 
 
 def run_simulation(incidents: list[dict], initial_responders: list[ResponderState],
-                   graph: dict) -> SimulationResult:
+                   graph: dict, * , predict_demand: Callable[ [list[dict], float], list[float] | None ] | None = None) -> SimulationResult:
     """Dispatch at incident releases, responder releases, and shift starts.
 
     Complete all events at one time before allocating jointly. Occupancy covers
@@ -59,20 +63,40 @@ def run_simulation(incidents: list[dict], initial_responders: list[ResponderStat
     pending = []
     assignments = []
     assigned_ids = set()
+    released_incidents = []
+    forecasts = []
     while events:
         now = events[0][0]
+        new_incident = False
+
         while events and events[0][0] == now:
             _, _, kind, payload = heappop(events)
+
             if kind == "shift_start":
-                # The roster determines duty at dispatch. A shift start only triggers allocation.
                 continue
+
             finish_time = now
+
             if kind == "incident":
                 pending.append(payload)
+
+                # Track released incidents for demand prediction
+                released_incidents.append(payload)
+                new_incident = True
+
             else:
                 responder_id, location = payload
                 units[responder_id].location = location
                 units[responder_id].available_at = now
+
+        # Predict demand after processing simultaneous events
+        if new_incident and predict_demand is not None:
+            prediction = predict_demand(
+                released_incidents, now
+            )
+
+            if prediction is not None:
+                forecasts.append((now, prediction))
 
         if not pending:
             continue
@@ -92,4 +116,4 @@ def run_simulation(incidents: list[dict], initial_responders: list[ResponderStat
 
     unhandled = [item["incident_id"] for item in incidents
                  if item["incident_id"] not in assigned_ids]
-    return SimulationResult(assignments, unhandled, finish_time)
+    return SimulationResult(assignments, unhandled, finish_time, forecasts)
