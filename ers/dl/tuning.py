@@ -17,8 +17,9 @@ from ers.scenario_loader import read_csv, read_json
 
 # A trial takes one value from each group. These defaults give 81 trials.
 DEFAULT_GRID = {
-    "hidden_size": (16, 32,64),
-    "learning_rate": (0.001, 0.01,0.1),
+    "input_size": (10, 20, 40, 60),
+    "hidden_size": (16, 32, 64),
+    "learning_rate": (0.001, 0.01, 0.1),
     "epochs": (20, 30, 50),
     "batch_size": (16, 32, 64),
 }
@@ -137,24 +138,49 @@ def main():
         if (config["input_size"], config["output_size"]) != (INPUT_SIZE, DISTRICT_COUNT):
             raise ValueError(f"The model needs {INPUT_SIZE} inputs and {DISTRICT_COUNT} district outputs.")
         training_days, validation_days = tuning_scenario_paths(args.scenarios_dir)
-        preprocessor = DataPreprocessor(read_json(training_days[0] / "city_graph.json"))
-
-        # 3. Build the training and validation examples once for all trials.
+        city_graph = read_json(training_days[0] / "city_graph.json")
         window = config["prediction_window"]
-        training_data = preprocessor.build_dataset(
-            (read_csv(path / "incidents.csv") for path in training_days), window,
-        )
-        validation_data = preprocessor.build_dataset(
-            (read_csv(path / "incidents.csv") for path in validation_days), window,
-        )
-        # 4. Train and score every combination, then keep the winner.
+
+        training_incident_days = [
+            read_csv(path / "incidents.csv")
+            for path in training_days
+        ]
+
+        validation_incident_days = [
+            read_csv(path / "incidents.csv")
+            for path in validation_days
+        ]
+
         grid = {
+            "input_size": args.input_sizes,
             "hidden_size": args.hidden_sizes,
             "learning_rate": args.learning_rates,
             "epochs": args.epochs,
             "batch_size": args.batch_sizes,
         }
-        trainer, metadata = grid_search(preprocessor, training_data, validation_data, config, grid)
+
+        datasets = {}
+
+        for input_size in grid["input_size"]:
+            preprocessor = DataPreprocessor(
+                city_graph,
+                history_size=input_size // 2
+            )
+
+            training_data = preprocessor.build_dataset(
+                training_incident_days, window
+            )
+
+            validation_data = preprocessor.build_dataset(
+                validation_incident_days, window
+            )
+
+            datasets[input_size] = (
+                preprocessor,
+                training_data,
+                validation_data
+            )
+        trainer, metadata = grid_search(datasets, config, grid)
 
         # 5. Save the winning weights and the report with all trial scores.
         metadata["training_scenarios"] = [path.name for path in training_days]

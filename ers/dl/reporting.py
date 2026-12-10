@@ -7,16 +7,42 @@ from tempfile import TemporaryDirectory
 def write_model_report(checkpoint_path: Path, metadata: dict,
                        validation: dict[str, int | float] | None = None) -> Path:
     config = metadata["config"]
+
+    i = config["input_size"]
+    h = config["hidden_size"]
+    o = config["output_size"]
+
+    parameter_count = (
+        (i * h + h)
+        + (h * h + h)
+        + (h * o + o)
+    )
+
     lines = [
         "Demand model report",
         "===================",
-        f"Checkpoint {checkpoint_path.name}",
+        f"Checkpoint: {checkpoint_path.name}",
+        "",
+        "Model configuration",
+        "-------------------",
+        f"Architecture: {i} -> {h} -> {h} -> {o}",
+        f"History size: {i // 2} incidents",
+        "Hidden activation: ReLU",
+        "Output activation: Softplus",
+        f"Trainable parameters: {parameter_count}",
         f"Forecast window {config['prediction_window']:g} seconds",
+        "Optimizer: Adam",
+        "Loss function: MSE",
+        f"Learning rate: {config['learning_rate']}",
+        f"Epochs: {config['epochs']}",
+        f"Batch size: {config['batch_size']}",
+        f"Random seed: {config['seed']}",
         "",
         "Training",
         "--------",
         "Status Complete",
     ]
+    
     training_days = metadata.get("training_scenarios")
     if training_days is not None:
         lines.append(f"Days {len(training_days)}")

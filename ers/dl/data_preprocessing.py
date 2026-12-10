@@ -6,19 +6,20 @@ from math import isfinite
 
 import torch
 
-HISTORY_SIZE = 10
-INPUT_SIZE = HISTORY_SIZE * 2
 DISTRICT_COUNT = 6
 DAY_SECONDS = 12 * 60 * 60
 
 
 class DataPreprocessor:
-    def __init__(self, city_graph: dict):
+    def __init__(self, city_graph: dict, history_size: int = 10):
         # Match the incident generator's three-column grid of 5,000-unit districts.
         self._district_by_location = {
             node["id"]: int(node["x"] // 5000 + 3 * (node["y"] // 5000))
             for node in city_graph["nodes"]
         }
+        self.history_size = history_size
+        self.input_size = history_size * 2
+
 
     def build_input(self, incidents: Iterable[dict], now: float) -> torch.Tensor | None:
         """Return the latest ten district/time pairs as a flat float32 tensor.
@@ -35,12 +36,12 @@ class DataPreprocessor:
             if timestamp <= now:
                 released.append((timestamp, incident["location"]))
 
-        if len(released) < HISTORY_SIZE:
+        if len(released) < self.history_size:
             return None
 
         released.sort(key=lambda entry: entry[0])
         features = []
-        for timestamp, location in released[-HISTORY_SIZE:]:
+        for timestamp, location in released[-self.history_size:]:
             features.extend((self._district_by_location[location], timestamp))
         return torch.tensor(features, dtype=torch.float32)
 
@@ -57,7 +58,7 @@ class DataPreprocessor:
 
         inputs = []
         targets = []
-        for history_end in range(HISTORY_SIZE, len(ordered) + 1):
+        for history_end in range(self.history_size, len(ordered) + 1):
             now = timestamps[history_end - 1]
             window_end = now + prediction_window
             if window_end > DAY_SECONDS:
@@ -65,7 +66,7 @@ class DataPreprocessor:
             if history_end < len(ordered) and timestamps[history_end] == now:
                 continue  # Collect all incidents released at the same time first.
 
-            history = ordered[history_end - HISTORY_SIZE:history_end]
+            history = ordered[history_end - self.history_size:history_end]
             features = self.build_input(history, now)
             assert features is not None
             inputs.append(features)
@@ -77,7 +78,7 @@ class DataPreprocessor:
             targets.append(counts)
 
         if not inputs:
-            return (torch.empty((0, INPUT_SIZE), dtype=torch.float32),
+            return (torch.empty((0, self.input_size), dtype=torch.float32),
                     torch.empty((0, DISTRICT_COUNT), dtype=torch.float32))
         return torch.stack(inputs), torch.tensor(targets, dtype=torch.float32)
 
